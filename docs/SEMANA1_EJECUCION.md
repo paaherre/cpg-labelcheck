@@ -17,18 +17,18 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
 
 ---
 
-## 2. Conectar captura de leads + Deploy de `landing/` en Cloudflare Pages ($0)
+## 2. Captura de leads (Formspree) + Deploy de `landing/` en Cloudflare ($0)
 
-1. **Captura real de emails (2 minutos, \$0):**
-   - Crear un formulario gratis en [Formspree](https://formspree.io/) (o Web3Forms) apuntando a tu casilla.
-   - Pegar tu URL en `FORMSPREE_ENDPOINT` dentro de [landing/index.html](file:///C:/reposD/cpg-labelcheck/landing/index.html) (`https://formspree.io/f/...`) y hacer `git commit && git push`.
-2. Entrar a [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Seleccionar el repositorio `paaherre/cpg-labelcheck`.
-4. Configuración de build (estático puro, sin framework):
-   - **Production branch:** `main`
-   - **Build command:** *(dejar vacío)*
-   - **Build output directory:** `landing`
-5. Guardar y desplegar → verificar `https://<proyecto>.pages.dev`, probar el envío real del formulario `#waitlist` y las 4 pestañas del explorador de fallos.
+1. **Formspree conectado:** [landing/index.html](file:///C:/reposD/cpg-labelcheck/landing/index.html) envía leads vía `fetch` JSON a `https://formspree.io/f/xbgyzvje` (recordar dejar desactivado reCAPTCHA en Formspree → *Settings* si se usan envíos AJAX JSON).
+2. **Deploy desde Cloudflare Workers & Pages (flujo actual `npx wrangler deploy`):**
+   - [wrangler.jsonc](file:///C:/reposD/cpg-labelcheck/wrangler.jsonc) en la raíz ya apunta `assets.directory` a `./landing`.
+   - En Cloudflare **Set up your application** (`paaherre/cpg-labelcheck`):
+     - **Project name:** `cpg-labelcheck`
+     - **Build command:** *(vacío)*
+     - **Deploy command:** `npx wrangler deploy`
+     - **Preview command:** `npx wrangler preview`
+   - Clic en **Deploy**. *(Alternativa clásica Pages: volver atrás a la pantalla Create y entrar por el enlace inferior "Looking to deploy Pages? Get started" con output directory `landing`.)*
+3. Verificar la URL pública `https://cpg-labelcheck.<subdominio>.workers.dev` (o `.pages.dev`), probar el envío real del formulario `#waitlist` y las 4 pestañas del explorador de fallos.
 
 ---
 
