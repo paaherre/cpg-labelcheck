@@ -17,15 +17,18 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
 
 ---
 
-## 2. Deploy de `landing/` en Cloudflare Pages ($0)
+## 2. Conectar captura de leads + Deploy de `landing/` en Cloudflare Pages ($0)
 
-1. Entrar a [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Seleccionar el repositorio `paaherre/cpg-labelcheck`.
-3. Configuración de build (estático puro, sin framework):
+1. **Captura real de emails (2 minutos, \$0):**
+   - Crear un formulario gratis en [Formspree](https://formspree.io/) (o Web3Forms) apuntando a tu casilla.
+   - Pegar tu URL en `FORMSPREE_ENDPOINT` dentro de [landing/index.html](file:///C:/reposD/cpg-labelcheck/landing/index.html) (`https://formspree.io/f/...`) y hacer `git commit && git push`.
+2. Entrar a [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+3. Seleccionar el repositorio `paaherre/cpg-labelcheck`.
+4. Configuración de build (estático puro, sin framework):
    - **Production branch:** `main`
    - **Build command:** *(dejar vacío)*
    - **Build output directory:** `landing`
-4. Guardar y desplegar → verificar `https://<proyecto>.pages.dev` y probar las 4 pestañas del explorador de fallos.
+5. Guardar y desplegar → verificar `https://<proyecto>.pages.dev`, probar el envío real del formulario `#waitlist` y las 4 pestañas del explorador de fallos.
 
 ---
 

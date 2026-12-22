@@ -478,22 +478,21 @@
         <a href="#coverage">Rules &amp; Sources</a>
         <a href="#pricing">Early Access</a>
       </nav>
-      <!-- TODO: Replace href with your live Polar.sh checkout URL once created -->
-      <a class="btn btn-primary" href="#pricing">Get Early Access</a>
+      <a class="btn btn-primary" href="#waitlist">Free 3-SKU Audit</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">0% LLMs in Rules · eCFR Title 21 + USDA FDC Snapshots</div>
+      <div class="eyebrow">0% LLMs in Rules · eCFR Title 21 + USDA FDC Snapshots · Founding Early Access</div>
       <h1>Deterministic FDA Nutrition &amp; Cosmetic Compliance for US CPGs and AI Agents.</h1>
       <p class="hero-sub">
         Frontier LLMs fail FDA <code>21 CFR §101.9</code> rounding tiers, Atwater soluble fiber factors, and
-        <code>Part 700</code> exemptions. CPG-LabelCheck computes exact label declarations and compliance flags in
-        <strong>0.14 ms</strong> over immutable official snapshots.
+        <code>Part 700</code> exemptions. Our open-source Python core computes exact declarations in
+        <strong>0.14 ms</strong> over immutable official snapshots — request a free 3-SKU concierge check or join the hosted API/MCP waitlist.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#pricing">Reserve $29 Prepaid Pack</a>
+        <a class="btn btn-primary" href="#waitlist">Request Free 3-SKU Check</a>
         <a class="btn btn-secondary" href="https://github.com/paaherre/cpg-labelcheck" target="_blank" rel="noopener noreferrer">50-Case MIT Repo &rarr;</a>
       </div>
 
@@ -649,48 +648,47 @@
 
         <div class="price-card featured">
           <div>
-            <h3>Prepaid Dev Pack</h3>
-            <div class="price-amt">$29 <span>one-time</span></div>
+            <h3>Founding Early Access</h3>
+            <div class="price-amt">$29 <span>pre-launch</span></div>
             <ul class="price-list">
-              <li>1,000 deterministic API &amp; MCP checks</li>
-              <li>License key via Polar.sh (no lock-in)</li>
-              <li>Direct SKU onboarding for first 10 buyers</li>
+              <li><strong>Now:</strong> deterministic audit of 3 SKUs (24h turnaround)</li>
+              <li><strong>At API launch:</strong> 1,000 REST &amp; MCP checks included</li>
+              <li>No payment until we confirm your SKU fit</li>
             </ul>
           </div>
-          <!-- TODO: Replace href with your live Polar.sh checkout link -->
-          <a class="btn btn-primary" href="#waitlist" data-polar-placeholder="prepaid-29">Reserve $29 Pack</a>
+          <a class="btn btn-primary" href="#waitlist" data-tier-select="Founding Early Access ($29)">Request Founding Access</a>
         </div>
 
         <div class="price-card">
           <div>
             <h3>CPG / Agent Team</h3>
-            <div class="price-amt">$79 <span>/ month</span></div>
+            <div class="price-amt">$79 <span>/ mo (Phase 2)</span></div>
             <ul class="price-list">
               <li>Hosted FastAPI + Remote MCP (<code>/mcp</code>)</li>
-              <li>Versioned eCFR + USDA + Prop 65 updates</li>
+              <li>Nightly eCFR + USDA snapshots (Prop 65 roadmap)</li>
               <li>Audit-ready rule citations &amp; snapshot IDs</li>
             </ul>
           </div>
-          <!-- TODO: Replace href with your live Polar.sh subscription link -->
-          <a class="btn btn-secondary" href="#waitlist" data-polar-placeholder="team-79">Join Team Waitlist</a>
+          <a class="btn btn-secondary" href="#waitlist" data-tier-select="CPG / Agent Team ($79/mo Waitlist)">Join Phase 2 Waitlist</a>
         </div>
       </div>
 
       <div class="waitlist-box" id="waitlist">
         <div>
-          <strong>Request Early Access / Polar Checkout Link</strong>
+          <strong>Request a Free 3-SKU Check or Early Access</strong>
           <div style="color: var(--muted); font-size: 0.9rem;">
-            Tell us your SKU focus (Food, Supplements, Cosmetics, or MCP Agents) to get priority onboarding.
+            Share your work email and product type (Food, Supplements, Cosmetics, or AI Agents). Hosted API/MCP opens in Phase 2.
           </div>
         </div>
         <form class="waitlist-form" id="waitlist-form">
           <input type="email" id="wl-email" placeholder="founder@yourcpgbrand.com" required />
+          <input type="text" id="wl-sku" placeholder="Product / SKU type (optional)" />
           <select id="wl-tier" aria-label="Plan interest">
-            <option value="Prepaid Dev Pack ($29)">Prepaid Dev Pack ($29)</option>
-            <option value="CPG / Agent Team ($79/mo)">CPG / Agent Team ($79/mo)</option>
-            <option value="Custom SKU Audit">Custom SKU Audit</option>
+            <option value="Free 3-SKU Check">Free 3-SKU Check ($0)</option>
+            <option value="Founding Early Access ($29)">Founding Early Access ($29)</option>
+            <option value="CPG / Agent Team ($79/mo Waitlist)">CPG / Agent Team ($79/mo Waitlist)</option>
           </select>
-          <button class="btn btn-primary" type="submit">Request Access</button>
+          <button class="btn btn-primary" type="submit" id="wl-submit">Request Check</button>
           <div class="waitlist-status" id="wl-status"></div>
         </form>
       </div>
@@ -786,37 +784,60 @@
     });
     renderCase("almond");
 
-    // Static configuration for Week 1 validation (no backend required)
-    const POLAR_PREPAID_URL = ""; // Set your Polar.sh $29 checkout URL here
-    const POLAR_TEAM_URL = ""; // Set your Polar.sh $79/mo subscription URL here
+    // Static configuration for Week 1 validation (set FORMSPREE_ENDPOINT before publishing)
+    const FORMSPREE_ENDPOINT = ""; // e.g. "https://formspree.io/f/your_form_id"
+    const POLAR_PREPAID_URL = ""; // Optional: set only after Phase 2 API/MCP is live
 
-    document.querySelectorAll("[data-polar-placeholder]").forEach((el) => {
-      el.addEventListener("click", (e) => {
-        const key = el.getAttribute("data-polar-placeholder");
-        const targetUrl = key === "prepaid-29" ? POLAR_PREPAID_URL : POLAR_TEAM_URL;
-        if (targetUrl) {
-          e.preventDefault();
-          window.open(targetUrl, "_blank", "noopener,noreferrer");
-        }
+    document.querySelectorAll("[data-tier-select]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const tierSelect = document.getElementById("wl-tier");
+        const chosen = el.getAttribute("data-tier-select");
+        if (tierSelect && chosen) tierSelect.value = chosen;
       });
     });
 
     const form = document.getElementById("waitlist-form");
     const statusEl = document.getElementById("wl-status");
-    form.addEventListener("submit", (e) => {
+    const submitBtn = document.getElementById("wl-submit");
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("wl-email").value.trim();
+      const sku = document.getElementById("wl-sku").value.trim();
       const tier = document.getElementById("wl-tier").value;
       if (!email) return;
-      const targetUrl = tier.includes("$29") ? POLAR_PREPAID_URL : POLAR_TEAM_URL;
-      if (targetUrl) {
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
+
+      if (FORMSPREE_ENDPOINT) {
+        submitBtn.disabled = true;
+        try {
+          const resp = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ email, sku_focus: sku || "not specified", tier }),
+          });
+          if (!resp.ok) throw new Error("Form submission failed");
+          statusEl.style.color = "var(--accent)";
+          statusEl.style.display = "block";
+          statusEl.textContent = "Received! We'll reply to " + email + " within 24 hours with next steps.";
+          form.reset();
+        } catch (_err) {
+          statusEl.style.color = "var(--danger)";
+          statusEl.style.display = "block";
+          statusEl.textContent = "Could not send right now. Please open an inquiry via our GitHub repo.";
+        } finally {
+          submitBtn.disabled = false;
+        }
         return;
       }
+
+      if (tier.includes("$29") && POLAR_PREPAID_URL) {
+        window.open(POLAR_PREPAID_URL, "_blank", "noopener,noreferrer");
+        return;
+      }
+
+      statusEl.style.color = "var(--warn)";
       statusEl.style.display = "block";
-      statusEl.textContent =
-        "Early-access request saved for " + email + " (" + tier + "). We will reach out with your Polar.sh onboarding link.";
-      form.reset();
+      statusEl.innerHTML =
+        'Waitlist webhook is in preview mode. Request access directly via <a href="https://github.com/paaherre/cpg-labelcheck/issues/new?title=Early+Access+Request" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--text);">GitHub Issues</a> (do not post private formulas publicly).';
     });
   </script>
 </body>
