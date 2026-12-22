@@ -1,6 +1,19 @@
 # CPG-LabelCheck
 
-Gateway determinístico (REST API + Remote MCP) de cumplimiento regulatorio y nutricional para marcas CPG, alimentos, suplementos y cosméticos en EE.UU. (**21 CFR §101.9 / §101.12 / Part 700**, **USDA FoodData Central**, y futuras capas Prop 65 / FDA Import Refusals).
+Deterministic US FDA & USDA regulatory and nutrition compliance engine (**0% LLMs in calculations**) for CPG brands, supplements, cosmetics, and AI agents (**21 CFR §101.9 / §101.12 / Part 700**, **USDA FoodData Central**).
+
+> Repo público MIT: [github.com/paaherre/cpg-labelcheck](https://github.com/paaherre/cpg-labelcheck)
+
+## 50-Case Regulatory Benchmark (`bench/report.md`)
+
+Evaluated across 50 reproducible ground-truth cases (`21 CFR §101.9`, `21 CFR §101.12`, `21 CFR Part 700`, and real USDA FoodData Central panels). See full details and failure breakdown in [bench/report.md](bench/report.md).
+
+| System / Model | Score | Accuracy | `21_cfr_101_9` | `21_cfr_101_12` | `21_cfr_700` | `usda_nutrition_panel` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **cpg-labelcheck (deterministic)** | **50/50** | **100.0%** | 16/16 (100%) | 13/13 (100%) | 11/11 (100%) | 10/10 (100%) |
+| **Gemini Web (`Neon`)** | 49/50 | 98.0% | 16/16 (100%) | 13/13 (100%) | 11/11 (100%) | 9/10 (90.0%) |
+| **Microsoft Copilot (`Automático`)** | 46/50 | 92.0% | 14/16 (87.5%) | 13/13 (100%) | 10/11 (90.9%) | 9/10 (90.0%) |
+| **ChatGPT Web (`auto: gpt-6/mini`)** | 42/50 | 84.0% | 15/16 (93.8%) | 13/13 (100%) | 11/11 (100%) | **3/10 (30.0%)** |
 
 ## Estructura (Semana 1 — Validación & Benchmark)
 

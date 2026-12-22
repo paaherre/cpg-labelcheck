@@ -1,12 +1,12 @@
 # CPG-LabelCheck — 50-Case US FDA & USDA Regulatory Benchmark
 
-> Generated deterministically on `2026-12-22 01:13 UTC` across **50 verified cases** (`21 CFR §101.9`, `21 CFR §101.12`, `21 CFR Part 700`, and `USDA FoodData Central`).
+> Generated deterministically on `2026-12-22 01:28 UTC` across **50 verified cases** (`21 CFR §101.9`, `21 CFR §101.12`, `21 CFR Part 700`, and `USDA FoodData Central`).
 
 ## Scoreboard
 
 | System / Model | Score | Accuracy | `21_cfr_101_12` | `21_cfr_101_9` | `21_cfr_700` | `usda_nutrition_panel` | Avg Latency |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **cpg-labelcheck (deterministic)** | 50/50 | **100.0%** | 13/13 (100.0%) | 16/16 (100.0%) | 11/11 (100.0%) | 10/10 (100.0%) | 0.159 ms |
+| **cpg-labelcheck (deterministic)** | 50/50 | **100.0%** | 13/13 (100.0%) | 16/16 (100.0%) | 11/11 (100.0%) | 10/10 (100.0%) | 0.141 ms |
 | **chatgpt-web (auto: gpt-6/mini)** | 42/50 | **84.0%** | 13/13 (100.0%) | 15/16 (93.75%) | 11/11 (100.0%) | 3/10 (30.0%) | n/a |
 | **copilot-web (Automático)** | 46/50 | **92.0%** | 13/13 (100.0%) | 14/16 (87.5%) | 10/11 (90.91%) | 9/10 (90.0%) | n/a |
 | **gemini-web (Neon)** | 49/50 | **98.0%** | 13/13 (100.0%) | 16/16 (100.0%) | 11/11 (100.0%) | 9/10 (90.0%) | n/a |

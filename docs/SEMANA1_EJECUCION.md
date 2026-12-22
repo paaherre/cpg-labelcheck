@@ -1,0 +1,76 @@
+# Guía de Ejecución — Cierre de Semana 1 ($0 en Servidores)
+
+> Checklist operativo para publicar el repo, desplegar la landing, validar Polar.sh y ejecutar los 25 Looms del **Gate / Kill Switch Día 7** fuera de horario laboral (`09:00–18:00 hs L–V`).
+
+---
+
+## 1. Push inicial a GitHub (`paaherre/cpg-labelcheck`)
+
+El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelcheck.git` y configurado como `origin`. Si `git push` desde terminal pide autenticación interactiva:
+
+- **Opción recomendada (IDE):** abrir el panel de **Source Control** (`Ctrl+Shift+G`) y hacer clic en **Publish Branch / Sync Changes**.
+- **Opción terminal interactiva:**
+  ```powershell
+  git push -u origin main
+  ```
+  *(Completar el pop-up único de Git Credential Manager en el navegador.)*
+
+---
+
+## 2. Deploy de `landing/` en Cloudflare Pages ($0)
+
+1. Entrar a [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Seleccionar el repositorio `paaherre/cpg-labelcheck`.
+3. Configuración de build (estático puro, sin framework):
+   - **Production branch:** `main`
+   - **Build command:** *(dejar vacío)*
+   - **Build output directory:** `landing`
+4. Guardar y desplegar → verificar `https://<proyecto>.pages.dev` y probar las 4 pestañas del explorador de fallos.
+
+---
+
+## 3. Checkout de prueba en Polar.sh ($0 fijo + payout a Argentina)
+
+1. Crear producto **"CPG-LabelCheck — Prepaid Dev Pack"** (`$29` pago único) y producto **"CPG / Agent Team"** (`$79/mes` suscripción).
+2. Completar onboarding de payout vía **Stripe Connect Express** (Argentina) en Polar.sh y validar un checkout de prueba / modo sandbox o cupón 100% de prueba.
+3. Copiar los dos URLs de checkout y pegarlos en `landing/index.html`:
+   ```javascript
+   const POLAR_PREPAID_URL = "https://buy.polar.sh/...";
+   const POLAR_TEAM_URL = "https://buy.polar.sh/...";
+   ```
+4. Hacer `git commit` + `git push` para que Cloudflare Pages actualice automáticamente.
+
+---
+
+## 4. Script para los 25 Looms de 90 segundos (en inglés)
+
+### A quién enviar (25 prospectos en LinkedIn / email / IndieHackers / GitHub)
+- Fundadores técnicos, QA/Regulatory managers o consultores de etiquetas de marcas **CPG / suplementos / snacks / cosméticos** en EE.UU. (1–50 empleados).
+- Builders de agentes AI / MCP para e-commerce o formulación de alimentos.
+
+### Estructura del Loom (90s exactos)
+1. **0:00–0:20 (Hook con su producto):** *"Hey [Name], I noticed [Brand] sells [SKU type] in the US — quick 90-second benchmark I ran on FDA Nutrition Facts & 21 CFR checks that might save your team a labeling rework."*
+2. **0:20–0:55 (Prueba en vivo — mostrar `bench/report.md` o `landing/index.html`):**
+   - Mostrar que **ChatGPT Web acertó solo 3/10 (30%)** en cálculos reales de paneles nutricionales USDA (`21 CFR §101.9` regla `2% / 5% / 10%` y `<2% -> 0%`).
+   - Mostrar que **los 3 LLMs web** (Gemini, Copilot y ChatGPT) fallaron en el potasio de leche de almendras (`1.57% -> 2%` en lugar de `0%`), y Copilot falló por `10 kcal` en fibra soluble Atwater y en la exención de cloroformo residual (`21 CFR §700.18(b)`).
+3. **0:55–1:20 (Motor determinístico):**
+   - Mostrar la terminal corriendo `python bench/run_benchmark.py`: **50/50 (100.0%)** en `0.15 ms/caso`, 0% LLMs, respaldado por XML oficial de eCFR Title 21 + USDA FoodData Central.
+4. **1:20–1:30 (CTA sin fricción):**
+   - *"Our benchmark is MIT open source on GitHub, and we're onboarding 10 founding brands/devs on a $29 prepaid API/MCP pack. Happy to run 3 of your SKUs free so you can compare against your current label — worth a quick look?"*
+
+### Mensaje corto de envío (LinkedIn / Email)
+> Subject: Quick FDA 21 CFR check on [Brand] labels (90s Loom)
+>
+> Hey [Name] — I ran a 50-case FDA/USDA benchmark comparing ChatGPT, Copilot, and Gemini against a deterministic 21 CFR rules engine (`§101.9`, `§101.12`, `Part 700`). Even with exact USDA per-100g data in the prompt, ChatGPT scored **30% (3/10)** on Nutrition Facts panels (missing FDA's `<2%` and `2%/5%/10%` DV rounding tiers).
+>
+> Recorded a 90s walkthrough showing the failures + our open-source benchmark: [LOOM_URL]
+>
+> Benchmark repo: https://github.com/paaherre/cpg-labelcheck | Early access: [LANDING_URL]
+>
+> Happy to run 3 of your SKUs through the deterministic check free if helpful.
+
+---
+
+## 5. Criterio de Decisión — Kill Switch Día 7
+- **Avanzar a Semanas 2–3 (FastAPI + FastMCP `/mcp` + Polar License Keys):** al menos **3 respuestas interesadas** con SKUs/casos reales o **1+ pago/pre-orden** en Polar.sh tras los 25 Looms.
+- **Pivotar ángulo o sub-nicho:** si tras 25 Looms hay `<2` respuestas, ajustar el gancho hacia el segmento que más pregunte (ej. solo **suplementos `§101.36` + Prop 65** o solo **MCP para agencias/consultoras regulatorias**).
