@@ -68,7 +68,7 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
 >
 > Hey [Name] — I ran a 50-case FDA/USDA benchmark comparing ChatGPT, Copilot, and Gemini against a deterministic 21 CFR rules engine (`§101.9`, `§101.12`, `Part 700`). Even with exact USDA per-100g data in the prompt, ChatGPT scored **30% (3/10)** on Nutrition Facts panels (missing FDA's `<2%` and `2%/5%/10%` DV rounding tiers).
 >
-> Recorded a 90s walkthrough showing the failures + our open-source benchmark: [LOOM_URL]
+> Recorded a 78s walkthrough showing the failures + our open-source benchmark: https://www.loom.com/share/fff2ff1f98014d54b3c4678b6839898a
 >
 > Benchmark repo: https://github.com/paaherre/cpg-labelcheck | Early access: https://cpg-labelcheck.paaherre.workers.dev/
 >

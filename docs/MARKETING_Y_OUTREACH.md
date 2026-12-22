@@ -61,9 +61,11 @@
 
 ---
 
-## 4. Guion Cronometrado para Microsoft Clipchamp TTS + Grabación de Pantalla (60–64s)
+## 4. Guion Cronometrado para Microsoft Clipchamp TTS + Grabación de Pantalla (78s — Publicado)
 
-- **Configuración sugerida en Clipchamp:** Voz `English (United States)` — `Andrew` o `Guy` (Natural, `1.0x`), **142 palabras** sin símbolos (`§`, `%`, `/`) para pronunciación fluida.
+> **Video publicado en Loom (`78.76s`):** https://www.loom.com/share/fff2ff1f98014d54b3c4678b6839898a
+
+- **Configuración usada en Clipchamp:** Voz `English (United States)` — `Andrew` (`1.0x`), **142 palabras** sin símbolos (`§`, `%`, `/`) para pronunciación fluida.
 
 ### Texto continuo listo para pegar en Clipchamp Text-to-Speech
 

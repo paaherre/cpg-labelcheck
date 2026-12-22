@@ -41,8 +41,8 @@
 ## 3. Próximos Pasos Inmediatos (Para Continuar en Antigravity IDE)
 
 1. **Semana 1 (Cierre — \$0 en servidores):**
-   * Envío de prueba en Formspree (`https://cpg-labelcheck.paaherre.workers.dev/`) **validado con éxito**.
-   * **Kill Switch Día 7:** grabar video walkthrough con Clipchamp TTS + navegador y enviar **25 mensajes/videos de 90s** (playbook en [docs/MARKETING_Y_OUTREACH.md](file:///C:/reposD/cpg-labelcheck/docs/MARKETING_Y_OUTREACH.md)) para validar señales reales (`>=3` respuestas interesadas o `>=1` intención de pre-orden) antes de construir backend en producción o crear checkout Polar.sh.
+   * Envío de prueba en Formspree (`https://cpg-labelcheck.paaherre.workers.dev/`) **validado con éxito** y video walkthrough de **78s publicado en Loom** (`https://www.loom.com/share/fff2ff1f98014d54b3c4678b6839898a`).
+   * **Kill Switch Día 7:** enviar **25 mensajes outbound personalizados** con el Loom y [docs/OUTBOUND_25_LEADS.md](file:///C:/reposD/cpg-labelcheck/docs/OUTBOUND_25_LEADS.md) (playbook en [docs/MARKETING_Y_OUTREACH.md](file:///C:/reposD/cpg-labelcheck/docs/MARKETING_Y_OUTREACH.md)) para validar señales reales (`>=3` respuestas interesadas o `>=1` intención de pre-orden) antes de construir backend en producción o crear checkout Polar.sh.
 2. **Semanas 2–3 (Solo tras validar Semana 1):**
    * `src/engine/`, `src/api/` (FastAPI + Polar License Key), `src/mcp_server/` (FastMCP `/mcp` con `stateless_http=True` + *Loop Circuit Breaker*), `tests/regression/` (200+ tests) y **Kill Switch Día 21**.
 3. **Ritmo Semanal Agendado en Google Calendar (~13 hs/sem):**
