@@ -2,7 +2,7 @@
 
 Deterministic US FDA & USDA regulatory and nutrition compliance engine (**0% LLMs in calculations**) for CPG brands, supplements, cosmetics, and AI agents (**21 CFR §101.9 / §101.12 / Part 700**, **USDA FoodData Central**).
 
-> Repo público MIT: [github.com/paaherre/cpg-labelcheck](https://github.com/paaherre/cpg-labelcheck)
+> Repo público MIT: [github.com/paaherre/cpg-labelcheck](https://github.com/paaherre/cpg-labelcheck) · Landing en vivo: [cpg-labelcheck.paaherre.workers.dev](https://cpg-labelcheck.paaherre.workers.dev/)
 
 ## 50-Case Regulatory Benchmark (`bench/report.md`)
 

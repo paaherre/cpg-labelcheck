@@ -32,7 +32,7 @@
 * `src/cpg_labelcheck/engine/`: motor determinístico mínimo (0% LLMs) pasando **50/50 (100%)** en `0.14–0.16 ms/caso`.
 * [bench/run_benchmark.py](file:///C:/reposD/cpg-labelcheck/bench/run_benchmark.py) y [bench/report.md](file:///C:/reposD/cpg-labelcheck/bench/report.md): evaluado en vivo contra 3 LLMs web (`Gemini Web Neon` 98.0%, `Copilot Web Automático` 92.0%, `ChatGPT Web auto` 84.0% / 30.0% en paneles USDA).
 * [tests/](file:///C:/reposD/cpg-labelcheck/tests/): `pytest -v` pasando (**54 passed**).
-* Git inicializado en `main` con licencia MIT, remoto público creado en `https://github.com/paaherre/cpg-labelcheck`, y landing estática de 1 página lista en [landing/index.html](file:///C:/reposD/cpg-labelcheck/landing/index.html) + guía en [docs/SEMANA1_EJECUCION.md](file:///C:/reposD/cpg-labelcheck/docs/SEMANA1_EJECUCION.md).
+* Git inicializado en `main` con licencia MIT, remoto público en `https://github.com/paaherre/cpg-labelcheck`, CI verde en GitHub Actions y landing desplegada en vivo en `https://cpg-labelcheck.paaherre.workers.dev/` con captura de leads Formspree (`xbgyzvje`).
 * **Nota técnica sobre California OEHHA Prop 65:** `oehha.ca.gov` devolvió protección anti-bot Incapsula en descarga HTTP cruda; no automatizamos evasión WAF. Se incorporará vía descarga manual del CSV oficial desde navegador o espejo público abierto cuando avancemos con la capa Prop 65.
 
 ---
@@ -40,9 +40,8 @@
 ## 3. Próximos Pasos Inmediatos (Para Continuar en Antigravity IDE)
 
 1. **Semana 1 (Cierre — \$0 en servidores):**
-   * Completar `git push -u origin main` hacia `https://github.com/paaherre/cpg-labelcheck`.
-   * Desplegar `landing/` en **Cloudflare Pages** (\$0) y crear checkout de prueba en **Polar.sh** (validando circuito de payout a Argentina; pegar URLs en `landing/index.html`).
-   * **Kill Switch Día 7:** enviar 25 Looms de 90s (usando [docs/SEMANA1_EJECUCION.md](file:///C:/reposD/cpg-labelcheck/docs/SEMANA1_EJECUCION.md)) y validar señales reales antes de construir backend en producción.
+   * Validar envío de prueba del formulario Formspree en `https://cpg-labelcheck.paaherre.workers.dev/`.
+   * **Kill Switch Día 7:** enviar 25 Looms de 90s (usando [docs/SEMANA1_EJECUCION.md](file:///C:/reposD/cpg-labelcheck/docs/SEMANA1_EJECUCION.md)) y validar señales reales (`>=3` respuestas interesadas o `>=1` pre-orden) antes de construir backend en producción ni crear checkout Polar.sh.
 2. **Semanas 2–3 (Solo tras validar Semana 1):**
    * `src/engine/`, `src/api/` (FastAPI + Polar License Key), `src/mcp_server/` (FastMCP `/mcp` con `stateless_http=True` + *Loop Circuit Breaker*), `tests/regression/` (200+ tests) y **Kill Switch Día 21**.
 3. **Ritmo Semanal Agendado en Google Calendar (~13 hs/sem):**

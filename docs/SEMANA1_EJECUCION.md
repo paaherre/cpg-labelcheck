@@ -28,7 +28,7 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
      - **Deploy command:** `npx wrangler deploy`
      - **Preview command:** `npx wrangler preview`
    - Clic en **Deploy**. *(Alternativa clásica Pages: volver atrás a la pantalla Create y entrar por el enlace inferior "Looking to deploy Pages? Get started" con output directory `landing`.)*
-3. Verificar la URL pública `https://cpg-labelcheck.<subdominio>.workers.dev` (o `.pages.dev`), probar el envío real del formulario `#waitlist` y las 4 pestañas del explorador de fallos.
+3. URL pública activa: `https://cpg-labelcheck.paaherre.workers.dev/` — probar el envío real del formulario `#waitlist` (revisar en Formspree → *Settings* que reCAPTCHA esté desactivado) y las 4 pestañas del explorador de fallos.
 
 ---
 
@@ -68,7 +68,7 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
 >
 > Recorded a 90s walkthrough showing the failures + our open-source benchmark: [LOOM_URL]
 >
-> Benchmark repo: https://github.com/paaherre/cpg-labelcheck | Early access: [LANDING_URL]
+> Benchmark repo: https://github.com/paaherre/cpg-labelcheck | Early access: https://cpg-labelcheck.paaherre.workers.dev/
 >
 > Happy to run 3 of your SKUs through the deterministic check free if helpful.
 
