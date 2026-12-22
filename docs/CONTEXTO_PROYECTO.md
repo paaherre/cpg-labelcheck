@@ -1,0 +1,47 @@
+# Contexto del Proyecto — CPG-LabelCheck
+
+> Archivo de continuidad para trabajar desde **Antigravity IDE** o **Antigravity App** sin perder decisiones previas.
+
+---
+
+## 1. Decisiones Estratégicas Acordadas
+* **Nombre / Dominio:** `CPG-LabelCheck` (carpeta `C:\reposD\cpg-labelcheck`).
+* **Nicho elegido (Nicho #1):** **Cumplimiento regulatorio y nutricional determinístico para CPG, Alimentos, Suplementos y Cosméticos en EE.UU.** (en inglés, B2B/B2D en USD).
+* **Por qué este nicho:**
+  * Los LLMs probabilísticos fallan en matemáticas de redondeo FDA (`21 CFR §101.9`), tamaños de porción RACC (`21 CFR §101.12`), conversión `ppm → µg/day` y sinónimos en California Prop 65, y listas de cosméticos prohibidos (`21 CFR Part 700`).
+  * Un error cuesta multas/acuerdos de **USD 20.000–50.000+** (Prop 65) o rechazos en frontera FDA.
+  * No hay hoy una API/MCP *dev-first* self-serve unificando estas reglas en el tramo **USD 49–129/mes** (o packs prepago de USD 29).
+* **Meta financiera:** **USD 1.200–1.800/mes netos** (~17–25 cuentas B2B pagas), compatible con **12–15 hs/semana** (noches y fines de semana, fuera del horario laboral **09:00–18:00 hs L–V**).
+* **Firewall laboral:** Cero relación con banca, finanzas o pagos locales; desarrollo 100% fuera de horario de oficina y en equipo personal.
+* **Arquitectura elegida:** **Thin-Slice Deterministic Gateway** (`FastAPI` + `FastMCP` Streamable HTTP `stateless_http=True` + snapshot `SQLite`/`DuckDB` inmutable *read-only* con actualización nocturna **Blue-Green** en GitHub Actions).
+* **Estrategia de monetización y cobro:** **Polar.sh** (Merchant of Record, soporte oficial a Argentina vía Stripe Connect Express, License Keys nativas). En **Mes 5+**, si el núcleo ya validó tracción directa, se suma un adaptador fino en **Apify Store** (*"1 Motor, 2 Grifos"*) leyendo el mismo snapshot.
+
+---
+
+## 2. Estado Actual (Semana 1 — Validación / "Fake Door" con \$0 en Servidores)
+
+### Lo que YA está hecho y verificado en vivo (`2026-12-21`)
+* Proyecto creado en `C:\reposD\cpg-labelcheck`.
+* [scripts/fetch_raw.py](file:///C:/reposD/cpg-labelcheck/scripts/fetch_raw.py) ejecutado en vivo con éxito:
+  * **eCFR Title 21** (vigente al `2026-12-18`, última enmienda `2026-12-17`): Part 101 (`798.627` bytes XML) y Part 700 (`38.197` bytes XML).
+  * **USDA FoodData Central Foundation Foods JSON** (`2026-10-29`, `696.866` bytes ZIP).
+  * Manifest generado con hashes SHA-256 en `data/raw/manifest.json`.
+* [scripts/normalize_preview.py](file:///C:/reposD/cpg-labelcheck/scripts/normalize_preview.py) ejecutado:
+  * Snapshot inicial `data/snapshot_preview.sqlite` construido con **62 secciones CFR** (50 Part 101 + 12 Part 700), **424 alimentos USDA** y **22.138 filas de nutrientes** (valores por 100 g en `foodNutrients`).
+* [bench/cases.jsonl](file:///C:/reposD/cpg-labelcheck/bench/cases.jsonl): primeros **10 casos semilla** cargados.
+* [tests/test_fetch_and_schema.py](file:///C:/reposD/cpg-labelcheck/tests/test_fetch_and_schema.py): `pytest -v` pasando (`1 passed`).
+* **Nota técnica sobre California OEHHA Prop 65:** `oehha.ca.gov` devolvió protección anti-bot Incapsula en descarga HTTP cruda; no automatizamos evasión WAF. Se incorporará vía descarga manual del CSV oficial desde navegador o espejo público abierto cuando avancemos con la capa Prop 65.
+
+---
+
+## 3. Próximos Pasos Inmediatos (Para Continuar en Antigravity IDE)
+
+1. **Semana 1 (Continuación — \$0 en servidores):**
+   * Ampliar `bench/cases.jsonl` de 10 a **50–100 casos reales** (`§101.9` redondeos, `§101.12` RACC/doble columna, `§700` cosméticos prohibidos, cálculos USDA por porción).
+   * Implementar reglas determinísticas mínimas locales + `bench/run_benchmark.py` para medir tasa real de error/alucinación de LLMs frontera vs. nuestro motor.
+   * Armar `bench/report.md`, repo público MIT del benchmark, landing de 1 página en Cloudflare Pages y checkout de prueba en Polar.sh (validando circuito de payout a Argentina).
+   * **Kill Switch Día 7:** enviar 25 Looms de 90s y validar señales reales antes de construir backend en producción.
+2. **Semanas 2–3 (Solo tras validar Semana 1):**
+   * `src/engine/`, `src/api/` (FastAPI + Polar License Key), `src/mcp_server/` (FastMCP `/mcp` con `stateless_http=True` + *Loop Circuit Breaker*), `tests/regression/` (200+ tests) y **Kill Switch Día 21**.
+3. **Ritmo Semanal Agendado en Google Calendar (~13 hs/sem):**
+   * Lunes `19:30–21:00` (Triage & Orquestación) · Martes `19:30–21:30` (Outbound & Looms) · Miércoles libre · Jueves `19:30–21:30` (Review & Deploy) · Viernes libre · Sábado `09:30–13:30` (Deep Work) · Domingo `10:00–13:30` (KPIs & Kill Switch).

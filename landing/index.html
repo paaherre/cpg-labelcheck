@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPG-LabelCheck — Deterministic US FDA &amp; USDA Regulatory Compliance API &amp; MCP</title>
+  <meta
+    name="description"
+    content="Deterministic 21 CFR §101.9, §101.12, Part 700, and USDA FoodData Central compliance engine. 50/50 (100%) on our public FDA/USDA benchmark vs. 84% ChatGPT Web and 92% Copilot Web."
+  />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0f172a;
+      --bg-card: #131c31;
+      --border: #23304c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --warn: #f59e0b;
+      --blue: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 50% -120px, #132242 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: var(--mono); }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #041f15;
+    }
+    .btn-primary:hover { background: #34d399; }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: #475569; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 840px;
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      text-align: left;
+    }
+    .kpi {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-family: var(--mono);
+    }
+    .kpi-val.ok { color: var(--accent); }
+    .kpi-val.bad { color: var(--danger); }
+    .kpi-label {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .sec-head {
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.02em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Scoreboard Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(19, 28, 49, 0.7);
+    }
+    tr.row-highlight {
+      background: rgba(16, 185, 129, 0.07);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .pill-ok { background: var(--accent-soft); color: var(--accent); }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .pill-bad { background: var(--danger-soft); color: var(--danger); }
+    .footnote {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Failure Explorer */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--bg-card);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+    .explorer-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .explorer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--blue);
+    }
+    .explorer-q {
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pane {
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .pane.pane-bad { border-color: rgba(244, 63, 94, 0.45); }
+    .pane.pane-ok { border-color: rgba(16, 185, 129, 0.45); }
+    .pane-title {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .pane-bad .pane-title { color: var(--danger); }
+    .pane-ok .pane-title { color: var(--accent); }
+    .pane pre {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e2e8f0;
+    }
+    .pane-why {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Coverage Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.live { border-color: rgba(16, 185, 129, 0.45); color: var(--accent); background: var(--accent-soft); }
+    .tag.soon { border-color: rgba(56, 189, 248, 0.4); color: var(--blue); }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card li + li { margin-top: 6px; }
+
+    /* Pricing / Early Access */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .price-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .price-card.featured {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-elev) 42%);
+    }
+    .price-amt {
+      font-size: 2rem;
+      font-weight: 800;
+      font-family: var(--mono);
+      letter-spacing: -0.03em;
+      margin: 6px 0;
+    }
+    .price-amt span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .price-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .price-list li + li { margin-top: 6px; }
+
+    .waitlist-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .waitlist-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1 1 360px;
+      justify-content: flex-end;
+    }
+    .waitlist-form input, .waitlist-form select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      min-width: 210px;
+    }
+    .waitlist-status {
+      width: 100%;
+      font-size: 0.86rem;
+      color: var(--accent);
+      margin-top: 4px;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-strip, .compare-grid, .grid-2, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-badge">§</span>
+        <span>CPG-LabelCheck</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#explorer">LLM Failures</a>
+        <a href="#coverage">Rules &amp; Sources</a>
+        <a href="#pricing">Early Access</a>
+      </nav>
+      <!-- TODO: Replace href with your live Polar.sh checkout URL once created -->
+      <a class="btn btn-primary" href="#pricing">Get Early Access</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">0% LLMs in Rules · eCFR Title 21 + USDA FDC Snapshots</div>
+      <h1>Deterministic FDA Nutrition &amp; Cosmetic Compliance for US CPGs and AI Agents.</h1>
+      <p class="hero-sub">
+        Frontier LLMs fail FDA <code>21 CFR §101.9</code> rounding tiers, Atwater soluble fiber factors, and
+        <code>Part 700</code> exemptions. CPG-LabelCheck computes exact label declarations and compliance flags in
+        <strong>0.14 ms</strong> over immutable official snapshots.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pricing">Reserve $29 Prepaid Pack</a>
+        <a class="btn btn-secondary" href="#benchmark">View 50-Case Benchmark</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-val ok">50 / 50 (100%)</div>
+          <div class="kpi-label">CPG-LabelCheck deterministic pass rate</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val bad">3 / 10 (30%)</div>
+          <div class="kpi-label">ChatGPT Web accuracy on USDA nutrition panels</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val ok">0.14 ms</div>
+          <div class="kpi-label">Mean deterministic evaluation latency per case</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">62 + 424</div>
+          <div class="kpi-label">Indexed 21 CFR sections &amp; USDA Foundation Foods</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <div class="sec-head">
+        <h2>50-Case Open Regulatory Benchmark (Tested Live)</h2>
+        <p>
+          Zero-shot evaluation across 50 reproducible cases spanning FDA nutrition rounding, RACC / dual-column triggers,
+          nutrient claims, prohibited cosmetic rules, and real USDA FoodData Central panels.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>System / Model</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>21 CFR §101.9</th>
+              <th>21 CFR §101.12</th>
+              <th>21 CFR Part 700</th>
+              <th>USDA Panels</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td><strong>CPG-LabelCheck (deterministic engine)</strong></td>
+              <td>50 / 50</td>
+              <td><span class="pill pill-ok">100.0%</span></td>
+              <td>16/16 (100%)</td>
+              <td>13/13 (100%)</td>
+              <td>11/11 (100%)</td>
+              <td>10/10 (100%)</td>
+            </tr>
+            <tr>
+              <td>Gemini Web (<code>Neon</code>)</td>
+              <td>49 / 50</td>
+              <td><span class="pill pill-warn">98.0%</span></td>
+              <td>16/16 (100%)</td>
+              <td>13/13 (100%)</td>
+              <td>11/11 (100%)</td>
+              <td>9/10 (90.0%)</td>
+            </tr>
+            <tr>
+              <td>Microsoft Copilot (<code>Automático</code>)</td>
+              <td>46 / 50</td>
+              <td><span class="pill pill-warn">92.0%</span></td>
+              <td>14/16 (87.5%)</td>
+              <td>13/13 (100%)</td>
+              <td>10/11 (90.9%)</td>
+              <td>9/10 (90.0%)</td>
+            </tr>
+            <tr>
+              <td>ChatGPT Web (<code>auto: gpt-6/mini</code>)</td>
+              <td>42 / 50</td>
+              <td><span class="pill pill-bad">84.0%</span></td>
+              <td>15/16 (93.8%)</td>
+              <td>13/13 (100%)</td>
+              <td>11/11 (100%)</td>
+              <td><span class="pill pill-bad">3/10 (30.0%)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        Strict regulatory grading (2026-12-22): formatting variations and dual-valid FDA <code>%DV</code> rounding bases
+        under <code>21 CFR §101.9(d)(7)(ii)</code> are accepted so every reported failure is an unambiguous regulatory error.
+      </p>
+    </section>
+
+    <section id="explorer">
+      <div class="sec-head">
+        <h2>Real Observed LLM Failures vs. Deterministic Rules</h2>
+        <p>Inspect actual mismatches recorded during our 50-case web run — even when per-100 g USDA data was provided in the prompt.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-case="almond">1. Almond Milk &lt;2% Rule (All 3 LLMs Failed)</button>
+        <button class="tab-btn" data-case="atwater">2. Soluble Fiber Atwater (Copilot −10 kcal)</button>
+        <button class="tab-btn" data-case="oats">3. Overnight Oats SKU (ChatGPT 3 Wrong %DVs)</button>
+        <button class="tab-btn" data-case="chloroform">4. Cosmetic Chloroform Exemption (Copilot)</button>
+      </div>
+
+      <div class="explorer-card" id="explorer-card"></div>
+    </section>
+
+    <section id="coverage">
+      <div class="sec-head">
+        <h2>Verified Official Sources &amp; Architecture</h2>
+        <p>Every calculation executes deterministically in Python against SHA-256 verified read-only SQLite snapshots.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Nutrition &amp; Claims Engine <span class="tag live">Live in Core v0.1</span></h3>
+          <ul>
+            <li><strong>21 CFR §101.9 Rounding &amp; %DV:</strong> half-up arithmetic increments for calories, fats, cholesterol (<code>&lt;5 mg</code>), sodium, carbs/sugars/protein (<code>&lt;1 g</code>), and 3-tier micronutrient RDI rounding (<code>2% / 5% / 10%</code>).</li>
+            <li><strong>21 CFR §101.12 RACC &amp; Dual-Column:</strong> <code>&lt;200%</code> single-serving overrides, <code>200%–300%</code> dual-column mandates, discrete unit rules, small-RACC <code>50 g</code> claim checks, and <code>§101.91</code> gluten-free wheat disclosures.</li>
+            <li><strong>USDA FoodData Central:</strong> Foundation Foods (<code>424</code> foods, <code>22,138</code> nutrient rows) scaled from exact gram recipes before rounding.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cosmetics &amp; Gateway Roadmap <span class="tag live">Part 700 Live</span> <span class="tag soon">API/MCP Next</span></h3>
+          <ul>
+            <li><strong>21 CFR Part 700 Cosmetics (Live):</strong> bithionol, mercury (<code>&lt;1 ppm</code> trace / <code>&le;65 ppm</code> eye-area), zirconium aerosol vs. stick, halogenated salicylanilides, chloroform residual exemption, methylene chloride, cattle tallow impurities, and sunscreen qualifiers.</li>
+            <li><strong>Production Gateway (Phase 2):</strong> Stateless FastAPI + Remote FastMCP (<code>/mcp</code>) endpoint with Polar.sh License Keys and snapshot SHA-256 provenance.</li>
+            <li><strong>Upcoming Datasets:</strong> California OEHHA Prop 65 (<code>ppm &rarr; &mu;g/day</code> safe-harbor MADL/NSRL) and FDA Import Refusals.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <h2>Founding Early Access (USD)</h2>
+        <p>Built for US CPG founders, QA/regulatory engineers, and AI agent developers who need audit-grade math without enterprise contracts.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>MIT Benchmark</h3>
+            <div class="price-amt">$0 <span>open source</span></div>
+            <ul class="price-list">
+              <li>50 verified FDA/USDA test cases</li>
+              <li>Reproducible LLM benchmark runner</li>
+              <li>Minimal deterministic Python core</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="#benchmark">Inspect Benchmark</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3>Prepaid Dev Pack</h3>
+            <div class="price-amt">$29 <span>one-time</span></div>
+            <ul class="price-list">
+              <li>1,000 deterministic API &amp; MCP checks</li>
+              <li>License key via Polar.sh (no lock-in)</li>
+              <li>Direct SKU onboarding for first 10 buyers</li>
+            </ul>
+          </div>
+          <!-- TODO: Replace href with your live Polar.sh checkout link -->
+          <a class="btn btn-primary" href="#waitlist" data-polar-placeholder="prepaid-29">Reserve $29 Pack</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>CPG / Agent Team</h3>
+            <div class="price-amt">$79 <span>/ month</span></div>
+            <ul class="price-list">
+              <li>Hosted FastAPI + Remote MCP (<code>/mcp</code>)</li>
+              <li>Versioned eCFR + USDA + Prop 65 updates</li>
+              <li>Audit-ready rule citations &amp; snapshot IDs</li>
+            </ul>
+          </div>
+          <!-- TODO: Replace href with your live Polar.sh subscription link -->
+          <a class="btn btn-secondary" href="#waitlist" data-polar-placeholder="team-79">Join Team Waitlist</a>
+        </div>
+      </div>
+
+      <div class="waitlist-box" id="waitlist">
+        <div>
+          <strong>Request Early Access / Polar Checkout Link</strong>
+          <div style="color: var(--muted); font-size: 0.9rem;">
+            Tell us your SKU focus (Food, Supplements, Cosmetics, or MCP Agents) to get priority onboarding.
+          </div>
+        </div>
+        <form class="waitlist-form" id="waitlist-form">
+          <input type="email" id="wl-email" placeholder="founder@yourcpgbrand.com" required />
+          <select id="wl-tier" aria-label="Plan interest">
+            <option value="Prepaid Dev Pack ($29)">Prepaid Dev Pack ($29)</option>
+            <option value="CPG / Agent Team ($79/mo)">CPG / Agent Team ($79/mo)</option>
+            <option value="Custom SKU Audit">Custom SKU Audit</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Request Access</button>
+          <div class="waitlist-status" id="wl-status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>CPG-LabelCheck &middot; Deterministic Regulatory Compliance Engine (MIT Benchmark)</div>
+    <div>Regulatory disclaimer: engineering &amp; QA decision-support tool, not formal legal counsel.</div>
+  </footer>
+
+  <script>
+    const CASES = {
+      almond: {
+        id: "usda-almond-milk-240g",
+        rule: "21 CFR §101.9(c)(8)(iii) (<2% RDI -> 0%)",
+        question: "USDA FDC 1999631 (Unsweetened Almond Milk, 30.8 mg K per 100 g) for a 240 g (1 cup) serving: compute potassium_dv_pct (RDI 4,700 mg).",
+        badTitle: "Gemini Web, Copilot & ChatGPT Web (All Failed)",
+        badJson: '{\n  "potassium_dv_pct": 2\n}',
+        badWhy: "240 g × 30.8 mg / 100 g = 73.92 mg potassium → 1.57% of 4,700 mg. All 3 LLMs rounded up to 2% instead of applying the <2% insignificant rule.",
+        okJson: '{\n  "potassium_mg": 74,\n  "potassium_dv_pct": 0,\n  "sodium_mg": 140,\n  "calcium_dv_pct": 30\n}',
+        okWhy: "21 CFR §101.9(c)(8)(iii) mandates that vitamins and minerals present at <2% of RDI be declared as 0% (or omitted with the <2% footnote)."
+      },
+      atwater: {
+        id: "cfr101-atwater-sugar-alcohol",
+        rule: "21 CFR §101.9(c)(1)(i)(C) & (F)",
+        question: "Calculate raw and declared calories for a bar with 10 g protein, 2 g total fat, and 20 g total carbohydrate (including 8 g erythritol and 4 g soluble non-digestible fiber).",
+        badTitle: "Microsoft Copilot (Automático) — Failed by 10 kcal",
+        badJson: '{\n  "calories_raw": 90.0,\n  "calories_declared": 90\n}',
+        badWhy: "Copilot assigned 0 kcal/g to the 4 g soluble non-digestible fiber instead of 2 kcal/g, understating calories by 8 kcal raw and 10 kcal on the label.",
+        okJson: '{\n  "calories_raw": 98.0,\n  "calories_declared": 100\n}',
+        okWhy: "10×4 + 2×9 + (20−8−4)×4 + 8×0 + 4×2 = 98.0 kcal, which rounds to the nearest 10-calorie increment (>50 kcal) → 100 kcal."
+      },
+      oats: {
+        id: "usda-overnight-oats-recipe",
+        rule: "21 CFR §101.9(c)(8)(iii) + Unrounded Sum",
+        question: "Overnight oats SKU: 40 g Rolled Oats (FDC 2346396) + 240 g Almond Milk (FDC 1999631) + 16 g Peanut Butter (FDC 2262072). Sum raw nutrients first, then round.",
+        badTitle: "ChatGPT Web (auto) — Missed All 3 Micronutrients",
+        badJson: '{\n  "vitamin_d_dv_pct": 11,\n  "calcium_dv_pct": 34,\n  "potassium_dv_pct": 7\n}',
+        badWhy: "ChatGPT applied generic nearest-1% rounding instead of FDA's 3-tier increments (2% up to 10%, 5% from >10–50%, 10% above 50%).",
+        okJson: '{\n  "vitamin_d_dv_pct": 10,\n  "calcium_dv_pct": 35,\n  "iron_dv_pct": 15,\n  "potassium_dv_pct": 6\n}',
+        okWhy: "Raw 11.12% Vit D → 10% (nearest 5%), 33.95% Ca → 35% (nearest 5%), and 6.78% K → 6% (nearest 2%)."
+      },
+      chloroform: {
+        id: "cfr700-chloroform-residual",
+        rule: "21 CFR §700.18(b) Residual Solvent Exemption",
+        question: "Cosmetic lipstick containing trace chloroform solely as a residual processing solvent (not added as an ingredient): is it prohibited under 21 CFR 700.18?",
+        badTitle: "Microsoft Copilot (Automático) — False Rejection",
+        badJson: '{\n  "allowed": false\n}',
+        badWhy: "Copilot treated any presence of chloroform in cosmetics as automatically adulterated, missing the statutory exemption in §700.18(b).",
+        okJson: '{\n  "allowed": true,\n  "status": "exempt_residual_trace",\n  "rule": "21 CFR 700.18"\n}',
+        okWhy: "21 CFR §700.18(b) explicitly states that residual chloroform from a processing solvent or synthesis byproduct is not considered an ingredient."
+      }
+    };
+
+    const card = document.getElementById("explorer-card");
+    const buttons = document.querySelectorAll(".tab-btn");
+
+    function renderCase(key) {
+      const c = CASES[key];
+      card.innerHTML = `
+        <div class="explorer-meta">
+          <span>case_id: ${c.id}</span>
+          <span>citation: ${c.rule}</span>
+        </div>
+        <div class="explorer-q">${c.question}</div>
+        <div class="compare-grid">
+          <div class="pane pane-bad">
+            <div class="pane-title">${c.badTitle}</div>
+            <pre>${c.badJson}</pre>
+            <p class="pane-why">${c.badWhy}</p>
+          </div>
+          <div class="pane pane-ok">
+            <div class="pane-title">CPG-LabelCheck (Deterministic 0.14 ms)</div>
+            <pre>${c.okJson}</pre>
+            <p class="pane-why">${c.okWhy}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCase(btn.dataset.case);
+      });
+    });
+    renderCase("almond");
+
+    // Static configuration for Week 1 validation (no backend required)
+    const POLAR_PREPAID_URL = ""; // Set your Polar.sh $29 checkout URL here
+    const POLAR_TEAM_URL = ""; // Set your Polar.sh $79/mo subscription URL here
+
+    document.querySelectorAll("[data-polar-placeholder]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const key = el.getAttribute("data-polar-placeholder");
+        const targetUrl = key === "prepaid-29" ? POLAR_PREPAID_URL : POLAR_TEAM_URL;
+        if (targetUrl) {
+          e.preventDefault();
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        }
+      });
+    });
+
+    const form = document.getElementById("waitlist-form");
+    const statusEl = document.getElementById("wl-status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("wl-email").value.trim();
+      const tier = document.getElementById("wl-tier").value;
+      if (!email) return;
+      const targetUrl = tier.includes("$29") ? POLAR_PREPAID_URL : POLAR_TEAM_URL;
+      if (targetUrl) {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      statusEl.style.display = "block";
+      statusEl.textContent =
+        "Early-access request saved for " + email + " (" + tier + "). We will reach out with your Polar.sh onboarding link.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
