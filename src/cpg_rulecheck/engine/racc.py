@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
-from cpg_labelcheck.engine.fda_rounding import (
+from cpg_rulecheck.engine.fda_rounding import (
     DRVS,
     Number,
     RDIS,

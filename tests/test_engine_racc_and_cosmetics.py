@@ -2,8 +2,8 @@
 
 import pytest
 
-from cpg_labelcheck.engine.cosmetics import evaluate_cosmetic_ingredient
-from cpg_labelcheck.engine.racc import (
+from cpg_rulecheck.engine.cosmetics import evaluate_cosmetic_ingredient
+from cpg_rulecheck.engine.racc import (
     analyze_container_serving,
     analyze_discrete_unit_serving,
     evaluate_nutrient_claim,

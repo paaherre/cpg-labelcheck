@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from cpg_labelcheck.engine.fda_rounding import compute_nutrition_facts, to_decimal
+from cpg_rulecheck.engine.fda_rounding import compute_nutrition_facts, to_decimal
 
 DEFAULT_SNAPSHOT_PATH = Path(__file__).resolve().parents[3] / "data" / "snapshot_preview.sqlite"
 

@@ -4,7 +4,9 @@
 
 ---
 
-## 1. Push inicial a GitHub (`paaherre/cpg-labelcheck`)
+## 1. Repo en GitHub (`paaherre/cpg-labelcheck` -> marca **CPG-RuleCheck**)
+
+*(Nota: el repositorio y Worker mantienen el slug histórico `cpg-labelcheck` para no romper URLs activas ni el deploy de Cloudflare; **no cambiar `"name"` en `wrangler.jsonc`** sin renombrar antes el proyecto en Cloudflare Dashboard).*
 
 El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelcheck.git` y configurado como `origin`. Si `git push` desde terminal pide autenticación interactiva:
 
@@ -34,7 +36,7 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
 
 ## 3. Checkout de prueba en Polar.sh ($0 fijo + payout a Argentina)
 
-1. Crear producto **"CPG-LabelCheck — Prepaid Dev Pack"** (`$29` pago único) y producto **"CPG / Agent Team"** (`$79/mes` suscripción).
+1. Crear producto **"CPG-RuleCheck — Prepaid Dev Pack"** (`$29` pago único) y producto **"CPG / Agent Team"** (`$79/mes` suscripción).
 2. Completar onboarding de payout vía **Stripe Connect Express** (Argentina) en Polar.sh y validar un checkout de prueba / modo sandbox o cupón 100% de prueba.
 3. Copiar los dos URLs de checkout y pegarlos en `landing/index.html`:
    ```javascript
@@ -76,4 +78,4 @@ El repositorio remoto ya fue creado en `https://github.com/paaherre/cpg-labelche
 
 ## 5. Criterio de Decisión — Kill Switch Día 7
 - **Avanzar a Semanas 2–3 (FastAPI + FastMCP `/mcp` + Polar License Keys):** al menos **3 respuestas interesadas** con SKUs/casos reales o **1+ pago/pre-orden** en Polar.sh tras los 25 Looms.
-- **Pivotar ángulo o sub-nicho:** si tras 25 Looms hay `<2` respuestas, ajustar el gancho hacia el segmento que más pregunte (ej. solo **suplementos `§101.36` + Prop 65** o solo **MCP para agencias/consultoras regulatorias**).
+- **Pivotar ángulo o sub-nicho:** si tras 25 mensajes/videos hay `<2` respuestas, ajustar el gancho hacia el segmento que más pregunte (ej. **suplementos `§101.36` + Prop 65/CosIng por ingesta manual** o **MCP para agencias/consultoras regulatorias**).

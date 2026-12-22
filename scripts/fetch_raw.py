@@ -1,4 +1,4 @@
-"""Descarga oficial en vivo de los 2 primeros datasets para CPG-LabelCheck.
+"""Descarga oficial en vivo de los 2 primeros datasets para CPG-RuleCheck.
 
 Datasets descargados:
 1. eCFR Title 21 (Food and Drugs): Part 101 (Nutrition Labeling / RACC) y Part 700 (Cosmetics).
@@ -73,7 +73,7 @@ def download_and_hash(
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = dest_path.with_suffix(dest_path.suffix + ".tmp")
 
-    req_headers = {"User-Agent": "CPG-LabelCheck/0.1 (deterministic-compliance)"}
+    req_headers = {"User-Agent": "CPG-RuleCheck/0.1 (deterministic-compliance)"}
     if headers:
         req_headers.update(headers)
 
@@ -139,7 +139,7 @@ def fetch_all() -> dict[str, Any]:
         print(f"      -> USDA OK: {usda_filename} ({usda_info['bytes']:,} bytes | sha256: {usda_info['sha256'][:12]}...)")
 
     manifest = {
-        "project": "CPG-LabelCheck",
+        "project": "CPG-RuleCheck",
         "downloaded_at_utc": started_at,
         "datasets": {
             "ecfr_title21": {

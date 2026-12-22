@@ -1,4 +1,4 @@
-# AGENTS.md — Reglas Operativas de CPG-LabelCheck
+# AGENTS.md — Reglas Operativas de CPG-RuleCheck
 
 > **Continuidad:** Antes de empezar una conversación nueva en el IDE, leer `docs/CONTEXTO_PROYECTO.md` para ver las decisiones estratégicas, fuentes verificadas, roadmap y estado actual del proyecto.
 

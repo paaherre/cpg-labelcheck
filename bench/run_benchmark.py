@@ -1,4 +1,4 @@
-"""Benchmark runner & comparative report builder for CPG-LabelCheck.
+"""Benchmark runner & comparative report builder for CPG-RuleCheck.
 
 Simple usage:
   python bench/run_benchmark.py --report
@@ -27,7 +27,7 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from cpg_labelcheck.engine import evaluate_case  # noqa: E402
+from cpg_rulecheck.engine import evaluate_case  # noqa: E402
 
 DEFAULT_CASES_PATH = PROJECT_ROOT / "bench" / "cases.jsonl"
 DEFAULT_RESULTS_DIR = PROJECT_ROOT / "bench" / "results"
@@ -195,7 +195,7 @@ def _load_prediction_rows(predictions_path: Path) -> list[dict[str, Any]]:
 
 
 def run_engine_benchmark(cases: list[dict[str, Any]], db_path: Path | None = None) -> list[dict[str, Any]]:
-    """Run all cases through the 100% deterministic CPG-LabelCheck engine."""
+    """Run all cases through the 100% deterministic CPG-RuleCheck engine."""
     results: list[dict[str, Any]] = []
     for case in cases:
         t0 = time.perf_counter()
@@ -329,7 +329,7 @@ def build_comparative_report(
     """Build full bench/report.md comparing the deterministic engine and all saved model predictions."""
     engine_summary = summarize_results(
         run_engine_benchmark(cases, db_path=db_path),
-        "cpg-labelcheck (deterministic)",
+        "cpg-rulecheck (deterministic)",
     )
     summaries: list[dict[str, Any]] = [engine_summary]
 
@@ -351,7 +351,7 @@ def build_comparative_report(
     generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     lines = [
-        "# CPG-LabelCheck — 50-Case US FDA & USDA Regulatory Benchmark",
+        "# CPG-RuleCheck — 50-Case US FDA & USDA Regulatory Benchmark",
         "",
         f"> Generated deterministically on `{generated_utc}` across **{len(cases)} verified cases** "
         "(`21 CFR §101.9`, `21 CFR §101.12`, `21 CFR Part 700`, and `USDA FoodData Central`).",
@@ -478,7 +478,7 @@ def export_copy_paste_batches(
 def main(argv: list[str] | None = None) -> int:
     _load_dotenv_if_present()
 
-    parser = argparse.ArgumentParser(description="Run CPG-LabelCheck 50-case regulatory benchmark.")
+    parser = argparse.ArgumentParser(description="Run CPG-RuleCheck 50-case regulatory benchmark.")
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH)
     parser.add_argument("--mode", choices=("engine", "llm", "predictions"), default="engine")
     parser.add_argument("--predictions", type=Path, help="JSON/JSONL predictions file for --mode predictions")
@@ -518,7 +518,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.mode == "engine":
         results = run_engine_benchmark(cases)
-        label = "cpg-labelcheck-deterministic-engine"
+        label = "cpg-rulecheck-deterministic-engine"
     elif args.mode == "predictions":
         if args.predictions is None:
             parser.error("--predictions is required when --mode predictions")

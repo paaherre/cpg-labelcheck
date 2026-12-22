@@ -1,1 +1,1 @@
-"""Benchmark package for CPG-LabelCheck."""
+"""Benchmark package for CPG-RuleCheck."""

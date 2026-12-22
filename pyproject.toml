@@ -1,7 +1,7 @@
 [project]
-name = "cpg-labelcheck"
+name = "cpg-rulecheck"
 version = "0.1.0"
-description = "Deterministic Regulatory & Nutrition Compliance Gateway (API + MCP) for CPG, Food, Supplements & Cosmetics."
+description = "CPG-RuleCheck: Deterministic US FDA & USDA Regulatory Compliance Engine (21 CFR §101.9, §101.12, Part 700, USDA FDC)."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

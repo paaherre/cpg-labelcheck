@@ -2,7 +2,7 @@
 
 import pytest
 
-from cpg_labelcheck.engine.fda_rounding import (
+from cpg_rulecheck.engine.fda_rounding import (
     compute_atwater_calories,
     compute_drv_dv_pct,
     compute_nutrition_facts,

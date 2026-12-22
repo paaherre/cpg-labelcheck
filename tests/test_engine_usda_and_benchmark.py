@@ -19,7 +19,7 @@ from bench.run_benchmark import (
     score_case,
     summarize_results,
 )
-from cpg_labelcheck.engine.usda import DEFAULT_SNAPSHOT_PATH, compute_usda_nutrition_facts
+from cpg_rulecheck.engine.usda import DEFAULT_SNAPSHOT_PATH, compute_usda_nutrition_facts
 
 
 def _build_fixture_sqlite(db_path: Path) -> None:
@@ -144,7 +144,7 @@ def test_comparative_report_and_copy_paste_export(tmp_path: Path, monkeypatch: p
     )
 
     report = build_comparative_report(cases, results_dir=results_dir)
-    assert "| **cpg-labelcheck (deterministic)** | 50/50 | **100.0%** |" in report
+    assert "| **cpg-rulecheck (deterministic)** | 50/50 | **100.0%** |" in report
     assert "| **mock_llm** | 1/50 | **2.0%** |" in report
     assert "## Sample LLM Regulatory Failures" in report
 

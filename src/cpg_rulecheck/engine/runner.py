@@ -1,12 +1,12 @@
-"""Unified deterministic dispatcher for CPG-LabelCheck engine operations and benchmark cases."""
+"""Unified deterministic dispatcher for CPG-RuleCheck engine operations and benchmark cases."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
-from cpg_labelcheck.engine.cosmetics import evaluate_cosmetic_ingredient
-from cpg_labelcheck.engine.fda_rounding import (
+from cpg_rulecheck.engine.cosmetics import evaluate_cosmetic_ingredient
+from cpg_rulecheck.engine.fda_rounding import (
     compute_atwater_calories,
     compute_drv_dv_pct,
     compute_nutrition_facts,
@@ -19,12 +19,12 @@ from cpg_labelcheck.engine.fda_rounding import (
     round_gram_macro,
     round_sodium,
 )
-from cpg_labelcheck.engine.racc import (
+from cpg_rulecheck.engine.racc import (
     analyze_container_serving,
     analyze_discrete_unit_serving,
     evaluate_nutrient_claim,
 )
-from cpg_labelcheck.engine.usda import compute_usda_nutrition_facts
+from cpg_rulecheck.engine.usda import compute_usda_nutrition_facts
 
 
 def _op_round_calories(inp: dict[str, Any], **_: Any) -> dict[str, Any]:

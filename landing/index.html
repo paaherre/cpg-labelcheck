@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CPG-LabelCheck — Deterministic US FDA &amp; USDA Regulatory Compliance API &amp; MCP</title>
+  <title>CPG-RuleCheck — Deterministic US FDA &amp; USDA Regulatory Compliance API &amp; MCP</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -11,7 +11,7 @@
   />
   <meta
     name="description"
-    content="Deterministic 21 CFR §101.9, §101.12, Part 700, and USDA FoodData Central compliance engine. 50/50 (100%) on our public FDA/USDA benchmark vs. 84% ChatGPT Web and 92% Copilot Web."
+    content="CPG-RuleCheck: Deterministic 21 CFR §101.9, §101.12, Part 700, and USDA FoodData Central compliance engine. 50/50 (100%) on our public FDA/USDA benchmark vs. 84% ChatGPT Web and 92% Copilot Web."
   />
   <style>
     :root {
@@ -343,6 +343,12 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
     .card {
       background: var(--bg-elev);
       border: 1px solid var(--border);
@@ -464,7 +470,7 @@
     }
 
     @media (max-width: 860px) {
-      .kpi-strip, .compare-grid, .grid-2, .pricing-grid {
+      .kpi-strip, .compare-grid, .grid-2, .grid-3, .pricing-grid {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
@@ -476,7 +482,7 @@
     <div class="container nav">
       <a class="brand" href="#">
         <span class="brand-badge">§</span>
-        <span>CPG-LabelCheck</span>
+        <span>CPG-RuleCheck</span>
       </a>
       <nav class="nav-links">
         <a href="#benchmark">Benchmark</a>
@@ -505,7 +511,7 @@
       <div class="kpi-strip">
         <div class="kpi">
           <div class="kpi-val ok">50 / 50 (100%)</div>
-          <div class="kpi-label">CPG-LabelCheck deterministic pass rate</div>
+          <div class="kpi-label">CPG-RuleCheck deterministic pass rate</div>
         </div>
         <div class="kpi">
           <div class="kpi-val bad">3 / 10 (30%)</div>
@@ -546,7 +552,7 @@
           </thead>
           <tbody>
             <tr class="row-highlight">
-              <td><strong>CPG-LabelCheck (deterministic engine)</strong></td>
+              <td><strong>CPG-RuleCheck (deterministic engine)</strong></td>
               <td>50 / 50</td>
               <td><span class="pill pill-ok">100.0%</span></td>
               <td>16/16 (100%)</td>
@@ -564,7 +570,7 @@
               <td>9/10 (90.0%)</td>
             </tr>
             <tr>
-              <td>Microsoft Copilot (<code>Automático</code>)</td>
+              <td>Microsoft Copilot (<code>Auto</code>)</td>
               <td>46 / 50</td>
               <td><span class="pill pill-warn">92.0%</span></td>
               <td>14/16 (87.5%)</td>
@@ -587,6 +593,7 @@
       <p class="footnote">
         Strict regulatory grading (2026-12-22): formatting variations and dual-valid FDA <code>%DV</code> rounding bases
         under <code>21 CFR §101.9(d)(7)(ii)</code> are accepted so every reported failure is an unambiguous regulatory error.
+        <a href="https://github.com/paaherre/cpg-labelcheck/blob/main/bench/report.md" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">See full 50-case report &rarr;</a>
       </p>
     </section>
 
@@ -632,6 +639,40 @@
       </div>
     </section>
 
+    <section id="why">
+      <div class="sec-head">
+        <h2>Why Existing Tools Break</h2>
+        <p>Why probabilistic chatbots and nutrition data APIs fail audit-grade US regulatory checks.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Generalist LLMs <span class="tag soon">Hallucinate Math</span></h3>
+          <ul>
+            <li>Round <code>1.57%</code> potassium DV up to <code>2%</code> instead of applying the <code>&lt;2%</code> zero rule.</li>
+            <li>Drop <code>2 kcal/g</code> soluble non-digestible fiber factors and raw unrounded recipe sums.</li>
+            <li><code>ChatGPT Web (Auto)</code> passed only <code>3/10 (30%)</code> of USDA FoodData Central panels.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Nutrition Data APIs <span class="tag soon">No CFR Logic</span></h3>
+          <ul>
+            <li><code>USDA FDC</code>, <code>Edamam</code>, and <code>Spoonacular</code> return raw floats without <code>21 CFR §101.9</code> rounding tiers.</li>
+            <li>No <code>21 CFR §101.12</code> RACC single-serving vs. dual-column label triggers or <code>50 g</code> small-RACC claims.</li>
+            <li>Zero coverage of <code>21 CFR Part 700</code> cosmetics exemptions and prohibited ingredients.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Gated &amp; Manual Sources <span class="tag live">Snapshot Moat</span></h3>
+          <ul>
+            <li>Immutable SHA-256 Blue-Green SQLite snapshots across <code>eCFR Title 21</code> and USDA Foundation Foods.</li>
+            <li>Roadmap pipeline ingests hard-to-automate / WAF-gated CSVs (CA Prop 65, EU CosIng, Part 73 Colors, FDA Import Refusals).</li>
+            <li>Every verdict cites exact CFR subsections and snapshot IDs — zero black-box weights.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="pricing">
       <div class="sec-head">
         <h2>Founding Early Access (USD)</h2>
@@ -657,7 +698,7 @@
             <h3>Founding Early Access</h3>
             <div class="price-amt">$29 <span>pre-launch</span></div>
             <ul class="price-list">
-              <li><strong>Now:</strong> deterministic audit of 3 SKUs (24h turnaround)</li>
+              <li><strong>Now:</strong> deterministic JSON + 21 CFR audit of 3 SKUs in 24h (engine verdicts, not PDF artwork)</li>
               <li><strong>At API launch:</strong> 1,000 REST &amp; MCP checks included</li>
               <li>No payment until we confirm your SKU fit</li>
             </ul>
@@ -671,7 +712,7 @@
             <div class="price-amt">$79 <span>/ mo (Phase 2)</span></div>
             <ul class="price-list">
               <li>Hosted FastAPI + Remote MCP (<code>/mcp</code>)</li>
-              <li>Nightly eCFR + USDA snapshots (Prop 65 roadmap)</li>
+              <li>Versioned SHA-256 snapshots (Prop 65 &amp; CosIng roadmap)</li>
               <li>Audit-ready rule citations &amp; snapshot IDs</li>
             </ul>
           </div>
@@ -683,7 +724,7 @@
         <div>
           <strong>Request a Free 3-SKU Check or Early Access</strong>
           <div style="color: var(--muted); font-size: 0.9rem;">
-            Share your work email and product type (Food, Supplements, Cosmetics, or AI Agents). Hosted API/MCP opens in Phase 2.
+            Share your work email and product type (Conventional Food, Cosmetics, or AI Agents / MCP — Supplements §101.36 &amp; Prop 65 on roadmap). Hosted API/MCP opens in Phase 2.
           </div>
         </div>
         <form class="waitlist-form" id="waitlist-form">
@@ -703,10 +744,12 @@
 
   <footer class="container">
     <div>
-      CPG-LabelCheck &middot;
+      CPG-RuleCheck &middot;
       <a href="https://github.com/paaherre/cpg-labelcheck" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">GitHub (MIT License)</a>
       &middot;
       <a href="https://github.com/paaherre/cpg-labelcheck/blob/main/bench/report.md" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Benchmark Report</a>
+      &middot;
+      <a href="/llms.txt" style="text-decoration: underline;">llms.txt</a>
     </div>
     <div>Regulatory disclaimer: engineering &amp; QA decision-support tool, not formal legal counsel.</div>
   </footer>
@@ -727,7 +770,7 @@
         id: "cfr101-atwater-sugar-alcohol",
         rule: "21 CFR §101.9(c)(1)(i)(C) & (F)",
         question: "Calculate raw and declared calories for a bar with 10 g protein, 2 g total fat, and 20 g total carbohydrate (including 8 g erythritol and 4 g soluble non-digestible fiber).",
-        badTitle: "Microsoft Copilot (Automático) — Failed by 10 kcal",
+        badTitle: "Microsoft Copilot (Auto) — Failed by 10 kcal",
         badJson: '{\n  "calories_raw": 90.0,\n  "calories_declared": 90\n}',
         badWhy: "Copilot assigned 0 kcal/g to the 4 g soluble non-digestible fiber instead of 2 kcal/g, understating calories by 8 kcal raw and 10 kcal on the label.",
         okJson: '{\n  "calories_raw": 98.0,\n  "calories_declared": 100\n}',
@@ -747,7 +790,7 @@
         id: "cfr700-chloroform-residual",
         rule: "21 CFR §700.18(b) Residual Solvent Exemption",
         question: "Cosmetic lipstick containing trace chloroform solely as a residual processing solvent (not added as an ingredient): is it prohibited under 21 CFR 700.18?",
-        badTitle: "Microsoft Copilot (Automático) — False Rejection",
+        badTitle: "Microsoft Copilot (Auto) — False Rejection",
         badJson: '{\n  "allowed": false\n}',
         badWhy: "Copilot treated any presence of chloroform in cosmetics as automatically adulterated, missing the statutory exemption in §700.18(b).",
         okJson: '{\n  "allowed": true,\n  "status": "exempt_residual_trace",\n  "rule": "21 CFR 700.18"\n}',
@@ -773,7 +816,7 @@
             <p class="pane-why">${c.badWhy}</p>
           </div>
           <div class="pane pane-ok">
-            <div class="pane-title">CPG-LabelCheck (Deterministic 0.14 ms)</div>
+            <div class="pane-title">CPG-RuleCheck (Deterministic 0.14 ms)</div>
             <pre>${c.okJson}</pre>
             <p class="pane-why">${c.okWhy}</p>
           </div>

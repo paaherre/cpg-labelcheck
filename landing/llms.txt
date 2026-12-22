@@ -1,0 +1,39 @@
+# CPG-RuleCheck
+
+> Deterministic US FDA & USDA Regulatory Compliance Engine and Upcoming API / MCP Server (0% LLMs in calculations and rule evaluation).
+
+CPG-RuleCheck replaces brittle LLM prompting on US nutrition and cosmetics compliance with an immutable, SHA-256 verified Blue-Green snapshot architecture over official regulatory sources (`eCFR Title 21` and `USDA FoodData Central`) and a deterministic Python rule engine.
+
+## Live Links
+- Landing & Early Access Waitlist: https://cpg-labelcheck.paaherre.workers.dev/
+- Public MIT Repository & 50-Case Benchmark: https://github.com/paaherre/cpg-labelcheck
+- Benchmark Report: https://github.com/paaherre/cpg-labelcheck/blob/main/bench/report.md
+
+*(Note: Previously launched under the working name `CPG-LabelCheck`; existing `cpg-labelcheck` URLs remain active while public repo/worker slugs transition.)*
+
+## Implemented Scope (v0.1 Open-Source Engine + Concierge Check)
+- **21 CFR §101.9 (Nutrition Facts Rounding & Calories):** Exact tiered FDA rounding (Calories, Fat, Sat Fat, Trans Fat, Cholesterol, Sodium, Carbs, Dietary Fiber, Sugars, Added Sugars, Protein, Vitamins/Minerals) plus Atwater factors including soluble-fiber (`2 kcal/g`) vs. insoluble-fiber treatment.
+- **21 CFR §101.12 (RACC & Serving Sizes):** Deterministic RACC lookups, household measure conversions, and single- vs. dual-column thresholds.
+- **21 CFR Part 700 (Cosmetics):** Mandatory regulatory rules and exemption checks in Python.
+- **USDA FoodData Central Integration:** Offline SQLite read-only snapshot (`424` Foundation Foods, `22,138` nutrient rows, `62` eCFR Title 21 sections).
+- **Output Format:** Machine-readable deterministic JSON compliance declarations and exact `21 CFR` citations (does **not** render print-ready PDF label artwork in v0.1).
+
+## Open 50-Case Benchmark Results
+- **cpg-rulecheck (deterministic engine):** `50 / 50 (100.0%)` · `0.14–0.17 ms/case`
+- **Gemini Web (`Neon`):** `49 / 50 (98.0%)`
+- **Microsoft Copilot (`Auto`):** `46 / 50 (92.0%)`
+- **ChatGPT Web (`Auto`):** `42 / 50 (84.0%)` · `3 / 10 (30.0%)` on USDA FoodData Central panels
+
+## Planned Phase 2 Roadmap (Subject to Early-Access Demand)
+- Hosted REST API & MCP Server (`Official MCP Registry` / agent-ready JSON schemas)
+- `21 CFR §101.36` Supplement Facts rules (raw §101.36 section XML already present in Part 101 snapshot)
+- **Hard-to-Automate Regulatory Datasets (SHA-256 Manual-Ingestion Moat):**
+  - California OEHHA Proposition 65 Chemical List (WAF-gated CSV snapshots)
+  - EU CosIng Annexes (Cosmetic Ingredient Restrictions)
+  - `21 CFR Part 73` Color Additives
+  - FDA Import Refusals (OASIS)
+
+## Access & Pricing
+- **Open-Source Core (MIT):** Free local Python engine and 50-case evaluation suite on GitHub.
+- **Free Concierge Check (Current):** Free deterministic JSON + CFR audit for up to 3 SKUs via https://cpg-labelcheck.paaherre.workers.dev/#waitlist
+- **Founding Early Access (Waitlist):** $29/mo locked founding tier for hosted REST API & MCP access when Phase 2 launches (no card charged upfront).
