@@ -1,4 +1,4 @@
-# Outbound Día 7 — Lista Verificada de 25 Prospectos Reales (CPG-RuleCheck)
+ # Outbound Día 7 — Lista Verificada de 25 Prospectos Reales (CPG-RuleCheck)
 
 > **Video walkthrough en Loom (78s):** https://www.loom.com/share/fff2ff1f98014d54b3c4678b6839898a  
 > **Landing en vivo + Waitlist:** https://cpg-labelcheck.paaherre.workers.dev/  
@@ -24,15 +24,15 @@
 | 1 | **Steve Zoller** — Food Label Consultants | `steve@foodlabelconsultants.com` ([web](https://foodlabelconsultants.com)) | Especialista en `21 CFR 101` (Nutrition Facts, claims, alérgenos) | **T-A1** | `[ ]` |
 | 2 | **Wendy Hess, MS, RD** — Nutrient Analysis | `whessbtv@gmail.com` ([web](https://www.nutrient-analysis.com)) | Consultora independiente de análisis nutricional y etiquetas | **T-A1** | `[ ]` |
 | 3 | **Kevin Odom, MS, CFS** — FAD CALC | `fadcalc@gmail.com` ([web](https://www.fadcalc.com)) | Análisis nutricional para fabricantes CPG y desarrolladores | **T-A1** | `[ ]` |
-| 4 | **Michele Lefebvre** — Green Cuisine | `grcuisine@gmail.com` ([web](https://nutritionlabels.my.canva.site/)) | Consultoría boutique de Nutrition Facts y etiquetas CPG | **T-A1** | `[ ]` |
+| 4 | **Michele Lefebvre** — Green Cuisine | `grcuisine@gmail.com` ([web](https://nutritionlabels.my.canva.site/)) | Consultoría boutique de Nutrition Facts y etiquetas CPG | **T-A1** | `[x] 23/12 10:30` |
 | 5 | **Melissa Grzybowski, MS, RD** — Food Consulting Co. | `info@foodlabels.com` ([web](https://www.foodlabels.com)) | Desarrollo de etiquetado FDA/USDA y soporte regulatorio | **T-A1** | `[ ]` |
 | 6 | **Daniel J. Brooker, M.S.** — Food Lab, Inc. | `info@foodlab.com` ([web](https://www.foodlab.com)) | Análisis nutricional y revisión de cumplimiento FDA | **T-A1** | `[ ]` |
 | 7 | **Lacey Hall, MS, RD** — Food Label Pro | `info@foodlabelpro.com` ([web](https://www.foodlabelpro.com)) | Paneles Nutrition Facts y revisiones regulatorias FDA | **T-A1** | `[ ]` |
 | 8 | **Carol Pirrone / Harry Messersmith** — NutriData | `cpirrone@nutridata.com` / `hmessersmith@nutridata.com` ([web](https://www.nutridata.com)) | Agencia boutique de ciencia nutricional y paneles para fabricantes | **T-A1** | `[ ]` |
-| 9 | **Prime Label Consultants (PLC)** | `labels@primelabel.com` ([web](https://www.primelabel.com)) | Boutique en Washington D.C. especializada en `21 CFR 101` | **T-A1** | `[ ]` |
+| 9 | **Prime Label Consultants (PLC)** | `labels@primelabel.com` ([web](https://www.primelabel.com)) | Boutique en Washington D.C. especializada en `21 CFR 101` | **T-A1** | `[x] 23/12 10:30` |
 | 10 | **Integrity Quality Consulting L.L.C.** (Los Angeles) | `hello@integrityqc.com` ([web](https://www.integrityqc.com)) | MoCRA cosméticos, listings y revisión (`21 CFR Part 700`) | **T-A2** | `[ ]` |
-| 11 | **Pfeiffer Consulting-LLC USA** | `mp-usa@pfeiffer-consulting.com` ([web](https://www.pfeiffer-consulting.com)) | Consultoría cosmética US Agent / cGMP / FDA cosméticos | **T-A2** | `[ ]` |
-| 12 | **Regulatory Compliance Associates (RCA)** | `info@rcainc.com` ([web](https://www.rcainc.com)) | Revisiones de etiquetas FDA, aduanas y MoCRA cosméticos | **T-A2** | `[ ]` |
+| 11 | **Pfeiffer Consulting-LLC USA** | `mp-usa@pfeiffer-consulting.com` ([web](https://www.pfeiffer-consulting.com)) | Consultoría cosmética US Agent / cGMP / FDA cosméticos | **T-A2** | `[x] 23/12 10:30` |
+| 12 | **Regulatory Compliance Associates (RCA)** | `info@rcainc.com` ([web](https://www.rcainc.com)) | Revisiones de etiquetas FDA, aduanas y MoCRA cosméticos | **T-A2** | `[x] 23/12 10:30` |
 | 13 | **REJIMUS** / **Provision Consulting Group** | Formularios web: [rejimus.com](https://www.rejimus.com) / [provisionfda.com](https://www.provisionfda.com) | Boutiques `21 CFR Part 101` y MoCRA cosméticos | **T-A2** | `[ ]` |
 
 ---
@@ -41,9 +41,9 @@
 
 | # | Proyecto / Empresa / Autor | Canal Verificado | Enfoque / Gancho Personalizado | Plantilla | Estado |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 14 | **Krivalabs** (`KL - Nutrition Facts Label`, Shopify App) | `hello@krivalabs.com` ([web](https://krivalabs.com)) | App Shopify de Nutrition Facts (cálculo automático por receta) | **T-B1** | `[ ]` |
-| 15 | **MenuSano** (Sonia Couto) | `sonia.couto@menusano.com` | SaaS nutricional (módulo Part 700 / MCP / benchmark reproducible) | **T-B1** | `[ ]` |
-| 16 | **Menutail** | `contact@menutail.com` | Plataforma de menú y análisis nutricional | **T-B1** | `[ ]` |
+| 14 | **Krivalabs** (`KL - Nutrition Facts Label`, Shopify App) | `hello@krivalabs.com` ([web](https://krivalabs.com)) | App Shopify de Nutrition Facts (cálculo automático por receta) | **T-B1** | `[x] 23/12 10:30` |
+| 15 | **Quality Food Consulting** (Helene Taormino, CFS) *(reemplaza MenuSano)* | `hello@qualityfoodconsulting.com` | Consultoría independiente USA de etiquetas Nutrition Facts y guías FDA | **T-A1** | `[ ]` |
+| 16 | **Menutail** | `contact@menutail.com` | Plataforma de menú y análisis nutricional | **T-B1** | `[x] 23/12 10:30` |
 | 17 | **`mazycc`** (`fda-nutrition-facts-mcp`) | [github.com/mazycc/fda-nutrition-facts-mcp](https://github.com/mazycc/fda-nutrition-facts-mcp) *(ver email/X en perfil)* | Ya implementó redondeo §101.9 en Node MCP; suite MIT 50 casos + USDA + Part 700 | **T-B2** | `[ ]` |
 | 18 | **`FelipeAdachi`** (`mcp-food-data-central`) | [github.com/FelipeAdachi/mcp-food-data-central](https://github.com/FelipeAdachi/mcp-food-data-central) | MCP Python sobre USDA FDC sin lógica de redondeo `§101.9` / `§101.12` | **T-B2** | `[ ]` |
 | 19 | **`deadletterq`** (`mcp-opennutrition`) | [github.com/deadletterq/mcp-opennutrition](https://github.com/deadletterq/mcp-opennutrition) | MCP TypeScript sobre OpenNutrition/USDA sin capa regulatoria FDA | **T-B2** | `[ ]` |
