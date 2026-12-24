@@ -31,7 +31,7 @@
 | 8 | **Carol Pirrone / Harry Messersmith** — NutriData | `cpirrone@nutridata.com` / `hmessersmith@nutridata.com` ([web](https://www.nutridata.com)) | Agencia boutique de ciencia nutricional y paneles para fabricantes | **T-A1** | `[ ]` |
 | 9 | **Prime Label Consultants (PLC)** | `labels@primelabel.com` ([web](https://www.primelabel.com)) | Boutique en Washington D.C. especializada en `21 CFR 101` | **T-A1** | `[x] 23/12 10:30` |
 | 10 | **Integrity Quality Consulting L.L.C.** (Los Angeles) | `hello@integrityqc.com` ([web](https://www.integrityqc.com)) | MoCRA cosméticos, listings y revisión (`21 CFR Part 700`) | **T-A2** | `[ ]` |
-| 11 | **Pfeiffer Consulting-LLC USA** | `mp-usa@pfeiffer-consulting.com` ([web](https://www.pfeiffer-consulting.com)) | Consultoría cosmética US Agent / cGMP / FDA cosméticos | **T-A2** | `[x] 23/12 10:30` |
+| 11 | **Pfeiffer Consulting-LLC USA** | `mp-usa@pfeiffer-consulting.com` ([web](https://www.pfeiffer-consulting.com)) | Consultoría cosmética US Agent / cGMP / FDA cosméticos | **T-A2** | `[x] 23/12 10:30 (OOO vacaciones)` |
 | 12 | **Regulatory Compliance Associates (RCA)** | `info@rcainc.com` ([web](https://www.rcainc.com)) | Revisiones de etiquetas FDA, aduanas y MoCRA cosméticos | **T-A2** | `[x] 23/12 10:30` |
 | 13 | **REJIMUS** / **Provision Consulting Group** | Formularios web: [rejimus.com](https://www.rejimus.com) / [provisionfda.com](https://www.provisionfda.com) | Boutiques `21 CFR Part 101` y MoCRA cosméticos | **T-A2** | `[ ]` |
 
@@ -42,7 +42,7 @@
 | # | Proyecto / Empresa / Autor | Canal Verificado | Enfoque / Gancho Personalizado | Plantilla | Estado |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 14 | **Krivalabs** (`KL - Nutrition Facts Label`, Shopify App) | `hello@krivalabs.com` ([web](https://krivalabs.com)) | App Shopify de Nutrition Facts (cálculo automático por receta) | **T-B1** | `[x] 23/12 10:30` |
-| 15 | **Quality Food Consulting** (Helene Taormino, CFS) *(reemplaza MenuSano)* | `hello@qualityfoodconsulting.com` | Consultoría independiente USA de etiquetas Nutrition Facts y guías FDA | **T-A1** | `[ ]` |
+| 15 | **Quality Food Consulting** *(reemplaza MenuSano)* | `hello@qualityfoodconsultancy.com` ([web](https://qualityfoodconsultancy.com)) | Consultoría USA de etiquetas Nutrition Facts, paneles dual-column y guías FDA | **T-A1** | `[ ] (corregido tras rebote NXDOMAIN en .consulting 23/12)` |
 | 16 | **Menutail** | `contact@menutail.com` | Plataforma de menú y análisis nutricional | **T-B1** | `[x] 23/12 10:30` |
 | 17 | **`mazycc`** (`fda-nutrition-facts-mcp`) | [github.com/mazycc/fda-nutrition-facts-mcp](https://github.com/mazycc/fda-nutrition-facts-mcp) *(ver email/X en perfil)* | Ya implementó redondeo §101.9 en Node MCP; suite MIT 50 casos + USDA + Part 700 | **T-B2** | `[ ]` |
 | 18 | **`FelipeAdachi`** (`mcp-food-data-central`) | [github.com/FelipeAdachi/mcp-food-data-central](https://github.com/FelipeAdachi/mcp-food-data-central) | MCP Python sobre USDA FDC sin lógica de redondeo `§101.9` / `§101.12` | **T-B2** | `[ ]` |
