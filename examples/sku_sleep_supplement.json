@@ -1,0 +1,37 @@
+{
+  "name": "Restful Night Magnesium + Ashwagandha Capsules (2 Capsules SKU)",
+  "product_type": "supplement",
+  "daily_intake_g": 2.0,
+  "supplement_facts": {
+    "serving_size": "2 Capsules",
+    "b2_nutrients": {
+      "calories": 3.0,
+      "total_carbohydrate_g": 1.0,
+      "vitamin_d_mcg": 25.0,
+      "calcium_mg": 10.0,
+      "magnesium_mg": 210.0,
+      "zinc_mg": 1.9
+    },
+    "other_ingredients": [
+      {"name": "Ashwagandha extract", "amount": 300, "unit": "mg", "is_botanical": true, "plant_part": "root"}
+    ],
+    "proprietary_blends": [
+      {
+        "name": "Calm Botanical Blend",
+        "declared_total_mg": 450,
+        "ingredients": [
+          {"name": "L-Theanine", "amount_mg": 250, "is_botanical": false},
+          {"name": "Chamomile extract", "amount_mg": 200, "is_botanical": true, "plant_part": "flower"}
+        ]
+      }
+    ]
+  },
+  "ingredients": "Magnesium glycinate, Ashwagandha root extract, L-Theanine, Chamomile flower extract, Soy lecithin, Vegetable cellulose",
+  "contains_statement": "Contains: Soy",
+  "color_additives": [
+    {"color_name": "FD&C Blue No. 1"}
+  ],
+  "prop65_analytes": [
+    {"chemical": "Lead", "ppm": 0.15}
+  ]
+}

@@ -1,6 +1,6 @@
 # CPG-RuleCheck
 
-Deterministic US FDA, USDA, Big 9 Allergen & California Prop 65 regulatory compliance engine (**0% LLMs in calculations**) for CPG brands, cosmetics, supplements, and AI agents (**21 CFR §101.9 / §101.12 / Part 700 / Parts 73–74**, **FALCPA / FASTER Act Big 9 Allergens**, **CA OEHHA Prop 65**, **USDA FoodData Central**).
+Deterministic US FDA, USDA, Supplement Facts, Big 9 Allergen & California Prop 65 regulatory compliance engine (**0% LLMs in calculations**) for CPG brands, cosmetics, supplements, and AI agents (**21 CFR §101.9 / §101.12 / §101.36 / Part 700 / Parts 73–74**, **FALCPA / FASTER Act Big 9 Allergens**, **CA OEHHA Prop 65**, **USDA FoodData Central**).
 
 > Repo público MIT: [github.com/paaherre/cpg-labelcheck](https://github.com/paaherre/cpg-labelcheck) · Landing en vivo: [cpg-labelcheck.paaherre.workers.dev](https://cpg-labelcheck.paaherre.workers.dev/)
 
@@ -27,14 +27,15 @@ cpg-labelcheck/                    # (Repositorio remoto histórico; paquete Pyt
 │   ├── run_benchmark.py       # Runner determinístico y generador de bench/report.md
 │   └── report.md              # Scoreboard comparativo (motor determinístico vs. LLMs)
 ├── examples/
-│   ├── sku_oat_almond_bar.json # Ejemplo alimento (USDA + RACC + Big 9 + Carmine + Prop 65)
-│   └── sku_eye_cosmetic.json   # Ejemplo cosmético área de ojos (Part 700 + Part 73/74 + Prop 65)
+│   ├── sku_oat_almond_bar.json   # Ejemplo alimento (USDA + RACC + Big 9 + Carmine + Prop 65)
+│   ├── sku_sleep_supplement.json # Ejemplo suplemento (§101.36 + Blend + Big 9 + Blue 1 + Prop 65)
+│   └── sku_eye_cosmetic.json     # Ejemplo cosmético área de ojos (Part 700 + Part 73/74 + Prop 65)
 ├── landing/
 │   ├── index.html             # Landing estática para Cloudflare Workers ($0) + Formspree
 │   └── llms.txt               # Resumen machine-readable para agentes de código y LLM crawlers
 ├── src/cpg_rulecheck/
-│   ├── cli.py                 # CLI unificada (`audit`, `prop65`, `color`, `allergens`)
-│   └── engine/                # Motor determinístico (0% LLMs): §101.9, §101.12, Part 700, Parts 73/74, Prop 65, Big 9, USDA
+│   ├── cli.py                 # CLI unificada (`audit`, `supplement`, `allergens`, `prop65`, `color`)
+│   └── engine/                # Motor determinístico (0% LLMs): §101.9, §101.12, §101.36, Part 700, 73/74, Prop 65, Big 9, USDA
 ├── tests/                     # Suite pytest hermética + validación sobre snapshot vivo
 ├── LICENSE                    # Licencia MIT
 └── data/                      # Datos crudos y snapshots (ignorado en git)
@@ -54,6 +55,7 @@ Auditar un SKU completo o ejecutar chequeos individuales desde la CLI:
 ```powershell
 $env:PYTHONPATH = "src"
 python -m cpg_rulecheck.cli audit examples/sku_oat_almond_bar.json --markdown
+python -m cpg_rulecheck.cli audit examples/sku_sleep_supplement.json --markdown
 python -m cpg_rulecheck.cli audit examples/sku_eye_cosmetic.json --markdown
 python -m cpg_rulecheck.cli allergens --ingredients "Oats, Tahini, Almond butter" --contains "Contains: Almond"
 python -m cpg_rulecheck.cli prop65 --chemical "Lead" --ppm 0.02 --daily-g 40

@@ -12,6 +12,7 @@ from cpg_rulecheck.engine.allergens import evaluate_allergens
 from cpg_rulecheck.engine.auditor import audit_sku, render_audit_markdown
 from cpg_rulecheck.engine.color_additives import evaluate_color_additive
 from cpg_rulecheck.engine.prop65 import evaluate_prop65_exposure
+from cpg_rulecheck.engine.supplements import evaluate_supplement_facts
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -55,6 +56,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_alg.add_argument("--ingredients", required=True, help="Comma-separated ingredient list string.")
     p_alg.add_argument("--contains", default=None, help="Optional 'Contains: ...' statement on label.")
     p_alg.add_argument("--advisory", default=None, help="Optional precautionary statement (e.g. 'May contain...').")
+
+    p_sup = sub.add_parser("supplement", help="Evaluate a Dietary Supplement JSON against 21 CFR §101.36.")
+    p_sup.add_argument("supplement_file", type=Path, help="Path to Supplement Facts JSON input.")
 
     return parser
 
@@ -111,6 +115,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             contains_statement=args.contains,
             advisory_statement=args.advisory,
         )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "supplement":
+        payload = json.loads(args.supplement_file.read_text(encoding="utf-8"))
+        result = evaluate_supplement_facts(**payload)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0
 

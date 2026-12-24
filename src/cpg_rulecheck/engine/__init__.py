@@ -27,6 +27,7 @@ from cpg_rulecheck.engine.racc import (
     round_servings_per_container,
 )
 from cpg_rulecheck.engine.runner import evaluate_case
+from cpg_rulecheck.engine.supplements import evaluate_supplement_facts
 from cpg_rulecheck.engine.usda import compute_usda_nutrition_facts, get_food_per_100g
 
 __all__ = [
@@ -46,6 +47,7 @@ __all__ = [
     "evaluate_nutrient_claim",
     "evaluate_prop65_exposure",
     "evaluate_simplified_format",
+    "evaluate_supplement_facts",
     "get_food_per_100g",
     "lookup_prop65_chemical",
     "render_audit_markdown",

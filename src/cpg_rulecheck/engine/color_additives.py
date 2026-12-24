@@ -310,7 +310,16 @@ def _evaluate_food_color(
     warnings: list[str] = []
     if spec.get("label_declaration"):
         warnings.append(spec["label_declaration"])
-    if "foods generally" not in uses_lower and "animal feed" not in uses_lower:
+    is_general_food = any(
+        phrase in uses_lower
+        for phrase in (
+            "foods generally",
+            "coloring of foods generally",
+            "foods (including dietary supplements) generally",
+            "foods generally (including dietary supplements)",
+        )
+    )
+    if not is_general_food and "animal feed" not in uses_lower:
         warnings.append(
             f"Restricted to specific food categories/conditions — verify exact scope under 21 CFR {sec}."
         )

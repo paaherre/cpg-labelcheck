@@ -145,9 +145,20 @@ def test_audit_sku_food_and_cosmetic_with_cli(tmp_path: Path, capsys: pytest.Cap
     assert cli.main(["prop65", "--chemical", "Lead", "--ppm", "0.01", "--daily-g", "40", "--db", str(db)]) == 0
     assert cli.main(["color", "--name", "Carmine", "--domain", "food", "--db", str(db)]) == 0
     assert cli.main(["allergens", "--ingredients", "Oats, Tahini, Almond butter", "--contains", "Contains: Almond, Sesame"]) == 0
+    sup_json = tmp_path / "sup.json"
+    sup_json.write_text(
+        json.dumps({"serving_size": "1 Capsule", "b2_nutrients": {"zinc_mg": 1.9}}),
+        encoding="utf-8",
+    )
+    assert cli.main(["supplement", str(sup_json)]) == 0
 
     alg_case = evaluate_case({"id": "t-alg", "operation": "allergen_check", "input": {"ingredients": "Oats, Whey"}})
     assert alg_case["compliant"] is False
+
+    sup_case = evaluate_case(
+        {"id": "t-sup", "operation": "supplement_facts", "input": {"b2_nutrients": {"zinc_mg": 1.9}}}
+    )
+    assert sup_case["declared_b2_ingredients"][0]["dv_display"] == "17%"
 
 
 def test_live_example_skus() -> None:
@@ -166,3 +177,10 @@ def test_live_example_skus() -> None:
 
     eye_res = audit_sku(json.loads(eye_path.read_text(encoding="utf-8")))
     assert eye_res["overall_compliant"] is False  # Yellow 6 not permitted in eye area + Lead 4 ppm * 0.05 = 0.2 OK
+
+    sup_path = Path("examples/sku_sleep_supplement.json")
+    if sup_path.exists():
+        sup_res = audit_sku(json.loads(sup_path.read_text(encoding="utf-8")))
+        assert sup_res["overall_compliant"] is True
+        assert sup_res["results"]["supplement_facts"]["compliant"] is True
+        assert "Supplement Facts (`21 CFR § 101.36`" in render_audit_markdown(sup_res)

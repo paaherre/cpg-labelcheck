@@ -16,6 +16,7 @@ from cpg_rulecheck.engine.racc import (
     analyze_discrete_unit_serving,
     evaluate_nutrient_claim,
 )
+from cpg_rulecheck.engine.supplements import evaluate_supplement_facts
 from cpg_rulecheck.engine.usda import compute_usda_nutrition_facts
 
 
@@ -304,15 +305,115 @@ def _audit_prop65_list(
     return results
 
 
+def _audit_supplement_sku(sku: dict[str, Any], db_path: Path | None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    details: dict[str, Any] = {}
+    findings: list[dict[str, Any]] = []
+
+    supp_payload = dict(sku.get("supplement_facts") or {})
+    if not supp_payload and any(k in sku for k in ("b2_nutrients", "other_ingredients", "proprietary_blends")):
+        for key in (
+            "serving_size",
+            "b2_nutrients",
+            "declared_b2_order",
+            "vitamin_d_unit",
+            "other_ingredients",
+            "proprietary_blends",
+            "source_weights_check",
+            "group",
+        ):
+            if key in sku:
+                supp_payload[key] = sku[key]
+
+    if supp_payload:
+        sres = evaluate_supplement_facts(**supp_payload)
+        details["supplement_facts"] = sres
+        compliant = bool(sres["compliant"])
+        summary = (
+            "; ".join(sres["issues"])
+            if not compliant
+            else f"{len(sres['declared_b2_ingredients'])} (b)(2) + {len(sres['other_dietary_ingredients'])} (b)(3) + {len(sres['proprietary_blends'])} blends"
+        )
+        findings.append(
+            {
+                "layer": "supplement_facts",
+                "target": sku.get("name", "supplement"),
+                "compliant": compliant,
+                "severity": "pass" if compliant else "fail",
+                "rule": sres["rule"],
+                "summary": summary,
+            }
+        )
+
+    color_results: list[dict[str, Any]] = []
+    for col in sku.get("color_additives", []):
+        col_req = {"color_name": col} if isinstance(col, str) else dict(col)
+        col_req.setdefault("domain", "dietary_supplement")
+        res = evaluate_color_additive(**col_req, db_path=db_path)
+        color_results.append(res)
+        allowed = bool(res.get("allowed", False))
+        has_warn = bool(res.get("warnings"))
+        findings.append(
+            {
+                "layer": "color_additive",
+                "target": res.get("color", col_req["color_name"]),
+                "compliant": allowed,
+                "severity": "fail" if not allowed else ("warn" if has_warn else "pass"),
+                "rule": res.get("rule", "21 CFR 73/74 Subpart A"),
+                "summary": res.get("reason") or ("; ".join(res.get("warnings", [])) or res.get("status", "")),
+            }
+        )
+    if color_results:
+        details["color_additives"] = color_results
+
+    p65_results = _audit_prop65_list(
+        sku.get("prop65_analytes", []),
+        default_daily_g=sku.get("daily_intake_g") or sku.get("serving_weight_g"),
+        default_route="oral",
+        default_form="supplement",
+        db_path=db_path,
+        findings=findings,
+    )
+    if p65_results:
+        details["prop65"] = p65_results
+
+    if sku.get("ingredients") is not None:
+        all_res = evaluate_allergens(
+            ingredients=sku["ingredients"],
+            contains_statement=sku.get("contains_statement"),
+            advisory_statement=sku.get("advisory_statement"),
+        )
+        details["allergens"] = all_res
+        compliant = bool(all_res["compliant"])
+        summary = (
+            "; ".join(all_res["issues"])
+            if not compliant
+            else f"{len(all_res['detected_allergens'])} Big 9 detected ({all_res['recommended_contains_statement']})"
+        )
+        findings.append(
+            {
+                "layer": "big9_allergens",
+                "target": sku.get("name", "ingredients"),
+                "compliant": compliant,
+                "severity": "pass" if compliant else "fail",
+                "rule": all_res["rule"],
+                "summary": summary,
+            }
+        )
+
+    return details, findings
+
+
 def audit_sku(sku: dict[str, Any], *, db_path: Path | None = None) -> dict[str, Any]:
-    """Run all applicable deterministic compliance checks for one food or cosmetic SKU."""
+    """Run all applicable deterministic compliance checks for food, supplement, or cosmetic SKUs."""
     ptype = str(sku.get("product_type", "food")).strip().lower()
-    if ptype in ("food", "beverage", "dietary_supplement", "supplement"):
+    if ptype in ("food", "beverage"):
         details, findings = _audit_food_sku(sku, db_path)
+    elif ptype in ("dietary_supplement", "supplement", "supplements"):
+        details, findings = _audit_supplement_sku(sku, db_path)
     elif ptype in ("cosmetic", "cosmetics", "personal_care"):
         details, findings = _audit_cosmetic_sku(sku, db_path)
     else:
-        raise ValueError(f"Unsupported product_type {ptype!r}; expected 'food' or 'cosmetic'")
+        raise ValueError(f"Unsupported product_type {ptype!r}; expected 'food', 'supplement', or 'cosmetic'")
 
     overall_compliant = all(bool(f["compliant"]) for f in findings)
     return {
@@ -367,6 +468,17 @@ def render_audit_markdown(audit_result: dict[str, Any]) -> str:
                 f"- **Vitamin D:** `{nf.get('vitamin_d_dv_pct')}%` | **Calcium:** `{nf.get('calcium_dv_pct')}%` | **Iron:** `{nf.get('iron_dv_pct')}%` | **Potassium:** `{nf.get('potassium_dv_pct')}%`",
             ]
         )
+
+    sf = audit_result.get("results", {}).get("supplement_facts")
+    if sf:
+        lines.extend(["", f"## Supplement Facts (`21 CFR § 101.36` — Serving Size: `{sf.get('serving_size')}`)", ""])
+        for row in sf.get("declared_b2_ingredients", []):
+            lines.append(f"- `{row['key']}`: `{row['amount_declared']} {row['unit']}` (**{row['dv_display']}** DV)")
+        for item in sf.get("other_dietary_ingredients", []):
+            part_note = f" ({item['plant_part']})" if item.get("plant_part") else ""
+            lines.append(f"- `{item['name']}{part_note}`: `{item.get('amount')} {item.get('unit')}` (`*` DV not established)")
+        for blend in sf.get("proprietary_blends", []):
+            lines.append(f"- **{blend['name']}**: `{blend['declared_total_mg']} mg` ({blend['components_count']} ingredients, `*` DV not established)")
 
     lines.append("")
     return "\n".join(lines)
