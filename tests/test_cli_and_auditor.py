@@ -141,9 +141,13 @@ def test_audit_sku_food_and_cosmetic_with_cli(tmp_path: Path, capsys: pytest.Cap
     assert cos_res["overall_compliant"] is False
     assert cos_res["failed_count"] == 2
 
-    # CLI direct prop65 and color subcommands
+    # CLI direct prop65, color, and allergens subcommands
     assert cli.main(["prop65", "--chemical", "Lead", "--ppm", "0.01", "--daily-g", "40", "--db", str(db)]) == 0
     assert cli.main(["color", "--name", "Carmine", "--domain", "food", "--db", str(db)]) == 0
+    assert cli.main(["allergens", "--ingredients", "Oats, Tahini, Almond butter", "--contains", "Contains: Almond, Sesame"]) == 0
+
+    alg_case = evaluate_case({"id": "t-alg", "operation": "allergen_check", "input": {"ingredients": "Oats, Whey"}})
+    assert alg_case["compliant"] is False
 
 
 def test_live_example_skus() -> None:
@@ -157,6 +161,7 @@ def test_live_example_skus() -> None:
 
     bar_res = audit_sku(json.loads(bar_path.read_text(encoding="utf-8")))
     assert bar_res["results"]["nutrition_facts"]["calories_declared"] > 0
+    assert bar_res["results"]["allergens"]["compliant"] is True
     assert bar_res["overall_compliant"] is False  # Lead 0.02 * 40 = 0.8 ug/day > 0.5 MADL
 
     eye_res = audit_sku(json.loads(eye_path.read_text(encoding="utf-8")))

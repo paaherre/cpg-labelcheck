@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from cpg_rulecheck.engine._snapshot import DEFAULT_SNAPSHOT_PATH, get_snapshot_provenance, open_readonly
+from cpg_rulecheck.engine.allergens import evaluate_allergens
 from cpg_rulecheck.engine.color_additives import evaluate_color_additive
 from cpg_rulecheck.engine.cosmetics import evaluate_cosmetic_ingredient
 from cpg_rulecheck.engine.fda_rounding import compute_nutrition_facts
@@ -159,6 +160,30 @@ def _audit_food_sku(sku: dict[str, Any], db_path: Path | None) -> tuple[dict[str
     )
     if p65_results:
         details["prop65"] = p65_results
+
+    if sku.get("ingredients") is not None:
+        all_res = evaluate_allergens(
+            ingredients=sku["ingredients"],
+            contains_statement=sku.get("contains_statement"),
+            advisory_statement=sku.get("advisory_statement"),
+        )
+        details["allergens"] = all_res
+        compliant = bool(all_res["compliant"])
+        summary = (
+            "; ".join(all_res["issues"])
+            if not compliant
+            else f"{len(all_res['detected_allergens'])} Big 9 detected ({all_res['recommended_contains_statement']})"
+        )
+        findings.append(
+            {
+                "layer": "big9_allergens",
+                "target": sku.get("name", "ingredients"),
+                "compliant": compliant,
+                "severity": "pass" if compliant else "fail",
+                "rule": all_res["rule"],
+                "summary": summary,
+            }
+        )
 
     return details, findings
 

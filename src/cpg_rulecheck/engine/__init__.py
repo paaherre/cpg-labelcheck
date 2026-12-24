@@ -1,5 +1,6 @@
 """Deterministic regulatory and nutrition compliance engine (0% LLMs)."""
 
+from cpg_rulecheck.engine.allergens import evaluate_allergens
 from cpg_rulecheck.engine.auditor import audit_sku, render_audit_markdown
 from cpg_rulecheck.engine.color_additives import evaluate_color_additive
 from cpg_rulecheck.engine.cosmetics import evaluate_cosmetic_ingredient
@@ -38,6 +39,7 @@ __all__ = [
     "compute_nutrition_facts",
     "compute_rdi_dv_pct",
     "compute_usda_nutrition_facts",
+    "evaluate_allergens",
     "evaluate_case",
     "evaluate_color_additive",
     "evaluate_cosmetic_ingredient",

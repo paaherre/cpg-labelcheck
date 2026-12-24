@@ -1,6 +1,6 @@
 # CPG-RuleCheck
 
-Deterministic US FDA & USDA regulatory and nutrition compliance engine (**0% LLMs in calculations**) for CPG brands, supplements, cosmetics, and AI agents (**21 CFR §101.9 / §101.12 / Part 700**, **USDA FoodData Central**).
+Deterministic US FDA, USDA, Big 9 Allergen & California Prop 65 regulatory compliance engine (**0% LLMs in calculations**) for CPG brands, cosmetics, supplements, and AI agents (**21 CFR §101.9 / §101.12 / Part 700 / Parts 73–74**, **FALCPA / FASTER Act Big 9 Allergens**, **CA OEHHA Prop 65**, **USDA FoodData Central**).
 
 > Repo público MIT: [github.com/paaherre/cpg-labelcheck](https://github.com/paaherre/cpg-labelcheck) · Landing en vivo: [cpg-labelcheck.paaherre.workers.dev](https://cpg-labelcheck.paaherre.workers.dev/)
 
@@ -15,21 +15,27 @@ Evaluated across 50 reproducible ground-truth cases (`21 CFR §101.9`, `21 CFR �
 | **Microsoft Copilot (`Automático`)** | 46/50 | 92.0% | 14/16 (87.5%) | 13/13 (100%) | 10/11 (90.9%) | 9/10 (90.0%) |
 | **ChatGPT Web (`auto: gpt-6/mini`)** | 42/50 | 84.0% | 15/16 (93.8%) | 13/13 (100%) | 11/11 (100%) | **3/10 (30.0%)** |
 
-## Estructura (Semana 1 — Validación & Benchmark)
+## Estructura (Semana 1 — Validación, Foso SHA-256 & Auditor Unificado)
 
 ```text
 cpg-labelcheck/                    # (Repositorio remoto histórico; paquete Python: cpg_rulecheck)
 ├── scripts/
-│   ├── fetch_raw.py           # Descarga oficial eCFR Title 21 + USDA Foundation Foods JSON + manifest.json (SHA-256)
-│   └── normalize_preview.py   # Construye snapshot inicial SQLite y valida estructura real
+│   ├── fetch_raw.py           # Descarga oficial eCFR Parts 101/700/73/74 + USDA + registro SHA-256 Prop 65 manual
+│   └── normalize_preview.py   # Snapshot SQLite read-only (280 CFR, 218 colorantes, 1015 Prop 65, 424 USDA)
 ├── bench/
 │   ├── cases.jsonl            # 50 casos verificados con ground truth regulatorio exacto
 │   ├── run_benchmark.py       # Runner determinístico y generador de bench/report.md
 │   └── report.md              # Scoreboard comparativo (motor determinístico vs. LLMs)
+├── examples/
+│   ├── sku_oat_almond_bar.json # Ejemplo alimento (USDA + RACC + Big 9 + Carmine + Prop 65)
+│   └── sku_eye_cosmetic.json   # Ejemplo cosmético área de ojos (Part 700 + Part 73/74 + Prop 65)
 ├── landing/
-│   └── index.html             # Landing estática de 1 página para Cloudflare Pages ($0)
-├── src/cpg_rulecheck/engine/  # Motor determinístico mínimo (0% LLMs: §101.9, §101.12, Part 700, USDA)
-├── tests/                     # Tests unitarios y de regresión
+│   ├── index.html             # Landing estática para Cloudflare Workers ($0) + Formspree
+│   └── llms.txt               # Resumen machine-readable para agentes de código y LLM crawlers
+├── src/cpg_rulecheck/
+│   ├── cli.py                 # CLI unificada (`audit`, `prop65`, `color`, `allergens`)
+│   └── engine/                # Motor determinístico (0% LLMs): §101.9, §101.12, Part 700, Parts 73/74, Prop 65, Big 9, USDA
+├── tests/                     # Suite pytest hermética + validación sobre snapshot vivo
 ├── LICENSE                    # Licencia MIT
 └── data/                      # Datos crudos y snapshots (ignorado en git)
 ```
@@ -41,6 +47,17 @@ python scripts/fetch_raw.py
 python scripts/normalize_preview.py
 pytest -v
 python bench/run_benchmark.py --report
+```
+
+Auditar un SKU completo o ejecutar chequeos individuales desde la CLI:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m cpg_rulecheck.cli audit examples/sku_oat_almond_bar.json --markdown
+python -m cpg_rulecheck.cli audit examples/sku_eye_cosmetic.json --markdown
+python -m cpg_rulecheck.cli allergens --ingredients "Oats, Tahini, Almond butter" --contains "Contains: Almond"
+python -m cpg_rulecheck.cli prop65 --chemical "Lead" --ppm 0.02 --daily-g 40
+python -m cpg_rulecheck.cli color --name "FD&C Yellow No. 6" --domain cosmetic --eye-area
 ```
 
 Para sumar LLMs frontera al comparativo en `bench/report.md`:

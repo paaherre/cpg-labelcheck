@@ -11,7 +11,7 @@
   />
   <meta
     name="description"
-    content="CPG-RuleCheck: Deterministic 21 CFR §101.9, §101.12, Part 700, and USDA FoodData Central compliance engine. 50/50 (100%) on our public FDA/USDA benchmark vs. 84% ChatGPT Web and 92% Copilot Web."
+    content="CPG-RuleCheck: Deterministic 21 CFR §101.9, §101.12, Part 700, Part 73/74 Color Additives, FALCPA Big 9 Allergens, California Prop 65, and USDA FoodData Central compliance engine. 50/50 (100%) on our public FDA/USDA benchmark."
   />
   <style>
     :root {
@@ -496,16 +496,17 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">0% LLMs in Rules · eCFR Title 21 + USDA FDC Snapshots · Founding Early Access</div>
-      <h1>Deterministic FDA Nutrition &amp; Cosmetic Compliance for US CPGs and AI Agents.</h1>
+      <div class="eyebrow">0% LLMs in Rules · eCFR Title 21 + OEHHA Prop 65 + USDA FDC Snapshots</div>
+      <h1>Deterministic FDA Nutrition, Allergen, Cosmetic &amp; Prop 65 Compliance.</h1>
       <p class="hero-sub">
         Frontier LLMs fail FDA <code>21 CFR §101.9</code> rounding tiers, Atwater soluble fiber factors, and
-        <code>Part 700</code> exemptions. Our open-source Python core computes exact declarations in
-        <strong>0.14 ms</strong> over immutable official snapshots — request a free 3-SKU concierge check or join the hosted API/MCP waitlist.
+        <code>Part 700</code> exemptions. Our open-source Python core runs deterministic checks across Nutrition Facts,
+        <strong>Big 9 Allergens</strong>, <strong>Part 73/74 Color Additives</strong>, and <strong>CA Prop 65</strong>
+        over SHA-256 official snapshots — request a free 3-SKU audit or join the hosted API/MCP waitlist.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#waitlist">Request Free 3-SKU Check</a>
-        <a class="btn btn-secondary" href="https://github.com/paaherre/cpg-labelcheck" target="_blank" rel="noopener noreferrer">50-Case MIT Repo &rarr;</a>
+        <a class="btn btn-secondary" href="https://github.com/paaherre/cpg-labelcheck" target="_blank" rel="noopener noreferrer">MIT Repo &amp; Benchmark &rarr;</a>
       </div>
 
       <div class="kpi-strip">
@@ -522,8 +523,8 @@
           <div class="kpi-label">Mean deterministic evaluation latency per case</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">62 + 424</div>
-          <div class="kpi-label">Indexed 21 CFR sections &amp; USDA Foundation Foods</div>
+          <div class="kpi-val">280 + 424</div>
+          <div class="kpi-label">Indexed 21 CFR sections (101, 700, 73, 74) &amp; USDA Foods</div>
         </div>
       </div>
     </section>
@@ -615,25 +616,25 @@
 
     <section id="coverage">
       <div class="sec-head">
-        <h2>Verified Official Sources &amp; Architecture</h2>
-        <p>Every calculation executes deterministically in Python against SHA-256 verified read-only SQLite snapshots.</p>
+        <h2>Verified Official Sources &amp; Live Engine Scope</h2>
+        <p>Every calculation executes deterministically in Python against SHA-256 verified read-only SQLite snapshots and unified SKU CLI audits.</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Nutrition &amp; Claims Engine <span class="tag live">Live in Core v0.1</span></h3>
+          <h3>Food, Nutrition &amp; Big 9 Allergens <span class="tag live">Live in Core</span></h3>
           <ul>
-            <li><strong>21 CFR §101.9 Rounding &amp; %DV:</strong> half-up arithmetic increments for calories, fats, cholesterol (<code>&lt;5 mg</code>), sodium, carbs/sugars/protein (<code>&lt;1 g</code>), and 3-tier micronutrient RDI rounding (<code>2% / 5% / 10%</code>).</li>
-            <li><strong>21 CFR §101.12 RACC &amp; Dual-Column:</strong> <code>&lt;200%</code> single-serving overrides, <code>200%–300%</code> dual-column mandates, discrete unit rules, small-RACC <code>50 g</code> claim checks, and <code>§101.91</code> gluten-free wheat disclosures.</li>
-            <li><strong>USDA FoodData Central:</strong> Foundation Foods (<code>424</code> foods, <code>22,138</code> nutrient rows) scaled from exact gram recipes before rounding.</li>
+            <li><strong>21 CFR §101.9 &amp; §101.12 RACC:</strong> half-up arithmetic increments, 3-tier micronutrient RDI rounding (<code>2% / 5% / 10%</code>), dual-column mandates, small-RACC <code>50 g</code> claims, and <code>§101.91</code> gluten-free disclosures.</li>
+            <li><strong>FALCPA &amp; FASTER Act Big 9 Allergens (FDA Jan 2025 5th Ed.):</strong> catches hidden derivatives (<code>casein/whey</code>, <code>tahini</code>, <code>albumin</code>, <code>marzipan</code>), enforces the 12-nut rule (excluding <code>coconut</code>), honors highly refined oil exemptions, and checks <code>Contains:</code> completeness.</li>
+            <li><strong>USDA FoodData Central:</strong> Foundation Foods (<code>424</code> foods, <code>22,138</code> nutrient rows) summed unrounded before FDA rounding.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Cosmetics &amp; Roadmap <span style="display:inline-flex;gap:6px;flex-wrap:wrap"><span class="tag live">Part 700 Live</span><span class="tag soon">API/MCP Next</span></span></h3>
+          <h3>Cosmetics, Color Additives &amp; Prop 65 <span style="display:inline-flex;gap:6px;flex-wrap:wrap"><span class="tag live">Live in Core</span><span class="tag soon">API/MCP Phase 2</span></span></h3>
           <ul>
-            <li><strong>21 CFR Part 700 Cosmetics (Live):</strong> bithionol, mercury (<code>&lt;1 ppm</code> trace / <code>&le;65 ppm</code> eye-area), zirconium aerosol vs. stick, halogenated salicylanilides, chloroform residual exemption, methylene chloride, cattle tallow impurities, and sunscreen qualifiers.</li>
-            <li><strong>Production Gateway (Phase 2):</strong> Stateless FastAPI + Remote FastMCP (<code>/mcp</code>) endpoint with Polar.sh License Keys and snapshot SHA-256 provenance.</li>
-            <li><strong>Upcoming Datasets:</strong> California OEHHA Prop 65 (<code>ppm &rarr; &mu;g/day</code> safe-harbor MADL/NSRL) and FDA Import Refusals.</li>
+            <li><strong>21 CFR Part 700 &amp; Parts 73/74 Color Additives (<code>218</code> sections):</strong> prohibited/exempt cosmetic rules plus FDA colorant checks by zone (<code>eye area</code>, <code>lip products</code>, hair/nail), weight caps, <code>Carmine</code> disclosures, and <code>90 FR 4634</code> (<code>FD&amp;C Red No. 3</code>) flags.</li>
+            <li><strong>California OEHHA Prop 65 (<code>1,015</code> chemicals / <code>356</code> Safe Harbors):</strong> exact <code>ppm &rarr; &mu;g/day</code> dose vs <code>MADL</code>/<code>NSRL</code>, multi-route sums, delisted exclusions, and 2025 injunctions (<em>CalChamber</em>, <em>PCPC</em>).</li>
+            <li><strong>Phase 2 Gateway &amp; Roadmap:</strong> Stateless FastAPI + Remote FastMCP (<code>/mcp</code>) with Polar.sh keys, <code>§101.36</code> Supplements, EU CosIng, and FDA Import Refusals.</li>
           </ul>
         </div>
       </div>
@@ -658,16 +659,16 @@
           <h3>Nutrition Data APIs <span class="tag soon">No CFR Logic</span></h3>
           <ul>
             <li><code>USDA FDC</code>, <code>Edamam</code>, and <code>Spoonacular</code> return raw floats without <code>21 CFR §101.9</code> rounding tiers.</li>
-            <li>No <code>21 CFR §101.12</code> RACC single-serving vs. dual-column label triggers or <code>50 g</code> small-RACC claims.</li>
-            <li>Zero coverage of <code>21 CFR Part 700</code> cosmetics exemptions and prohibited ingredients.</li>
+            <li>No <code>21 CFR §101.12</code> RACC dual-column triggers, Big 9 hidden derivatives, or Jan 2025 Coconut exclusions.</li>
+            <li>Zero coverage of <code>Part 700</code>, <code>Part 73/74</code> eye/lip color restrictions, or California Prop 65 thresholds.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Gated &amp; Manual Sources <span class="tag live">Snapshot Moat</span></h3>
           <ul>
-            <li>Immutable SHA-256 Blue-Green SQLite snapshots across <code>eCFR Title 21</code> and USDA Foundation Foods.</li>
-            <li>Roadmap pipeline ingests hard-to-automate / WAF-gated CSVs (CA Prop 65, EU CosIng, Part 73 Colors, FDA Import Refusals).</li>
-            <li>Every verdict cites exact CFR subsections and snapshot IDs — zero black-box weights.</li>
+            <li>Live SHA-256 Blue-Green SQLite snapshot across <code>280</code> eCFR Title 21 sections and <code>424</code> USDA Foods.</li>
+            <li>Ingests WAF-gated California OEHHA Prop 65 CSV/Excel datasets (<code>356</code> NSRL/MADL thresholds); EU CosIng and FDA Import Refusals next.</li>
+            <li>Unified CLI (<code>audit_sku</code>) produces JSON/Markdown verdicts citing exact CFR &amp; 27 CCR sections.</li>
           </ul>
         </div>
       </div>
@@ -698,7 +699,7 @@
             <h3>Founding Early Access</h3>
             <div class="price-amt">$29 <span>pre-launch</span></div>
             <ul class="price-list">
-              <li><strong>Now:</strong> deterministic JSON + 21 CFR audit of 3 SKUs in 24h (engine verdicts, not PDF artwork)</li>
+              <li><strong>Now:</strong> deterministic JSON + Markdown audit of 3 SKUs in 24h (Nutrition, Big 9, Part 700/73/74 &amp; Prop 65 — not PDF artwork)</li>
               <li><strong>At API launch:</strong> 1,000 REST &amp; MCP checks included</li>
               <li>No payment until we confirm your SKU fit</li>
             </ul>
@@ -712,7 +713,7 @@
             <div class="price-amt">$79 <span>/ mo (Phase 2)</span></div>
             <ul class="price-list">
               <li>Hosted FastAPI + Remote MCP (<code>/mcp</code>)</li>
-              <li>Versioned SHA-256 snapshots (Prop 65 &amp; CosIng roadmap)</li>
+              <li>Versioned SHA-256 snapshots (Prop 65 live; CosIng &amp; §101.36 roadmap)</li>
               <li>Audit-ready rule citations &amp; snapshot IDs</li>
             </ul>
           </div>
@@ -724,7 +725,7 @@
         <div>
           <strong>Request a Free 3-SKU Check or Early Access</strong>
           <div style="color: var(--muted); font-size: 0.9rem;">
-            Share your work email and product type (Conventional Food, Cosmetics, or AI Agents / MCP — Supplements §101.36 &amp; Prop 65 on roadmap). Hosted API/MCP opens in Phase 2.
+            Share your work email and product type (Food, Big 9 Allergens, Cosmetics, Colors, Prop 65, or AI Agents / MCP — Supplements §101.36 on roadmap). Hosted API/MCP opens in Phase 2.
           </div>
         </div>
         <form class="waitlist-form" id="waitlist-form">

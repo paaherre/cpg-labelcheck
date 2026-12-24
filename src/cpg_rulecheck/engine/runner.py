@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from cpg_rulecheck.engine.allergens import evaluate_allergens
 from cpg_rulecheck.engine.auditor import audit_sku
 from cpg_rulecheck.engine.color_additives import evaluate_color_additive
 from cpg_rulecheck.engine.cosmetics import evaluate_cosmetic_ingredient
@@ -162,6 +163,10 @@ def _op_audit_sku(inp: dict[str, Any], *, db_path: Path | None = None) -> dict[s
     return audit_sku(inp, db_path=db_path)
 
 
+def _op_allergen_check(inp: dict[str, Any], **_: Any) -> dict[str, Any]:
+    return evaluate_allergens(**inp)
+
+
 OPERATION_HANDLERS: dict[str, Any] = {
     "round_calories": _op_round_calories,
     "round_fat": _op_round_fat,
@@ -182,6 +187,7 @@ OPERATION_HANDLERS: dict[str, Any] = {
     "prop65_check": _op_prop65_check,
     "color_check": _op_color_check,
     "audit_sku": _op_audit_sku,
+    "allergen_check": _op_allergen_check,
 }
 
 

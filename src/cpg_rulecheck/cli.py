@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+from cpg_rulecheck.engine.allergens import evaluate_allergens
 from cpg_rulecheck.engine.auditor import audit_sku, render_audit_markdown
 from cpg_rulecheck.engine.color_additives import evaluate_color_additive
 from cpg_rulecheck.engine.prop65 import evaluate_prop65_exposure
@@ -49,6 +50,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_col.add_argument("--pro-use", action="store_true", help="Professional-use only cosmetic.")
     p_col.add_argument("--standardized-food", action="store_true", help="Food has a 21 CFR §401 standard of identity.")
     p_col.add_argument("--db", type=Path, default=None, help="Optional custom SQLite snapshot path.")
+
+    p_alg = sub.add_parser("allergens", help="Audit food ingredients for FDA Big 9 allergens (FALCPA / FASTER Act).")
+    p_alg.add_argument("--ingredients", required=True, help="Comma-separated ingredient list string.")
+    p_alg.add_argument("--contains", default=None, help="Optional 'Contains: ...' statement on label.")
+    p_alg.add_argument("--advisory", default=None, help="Optional precautionary statement (e.g. 'May contain...').")
 
     return parser
 
@@ -95,6 +101,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             is_professional_use=args.pro_use,
             is_standardized_food=args.standardized_food,
             db_path=args.db,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.command == "allergens":
+        result = evaluate_allergens(
+            ingredients=args.ingredients,
+            contains_statement=args.contains,
+            advisory_statement=args.advisory,
         )
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0

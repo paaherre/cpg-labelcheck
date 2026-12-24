@@ -5,6 +5,15 @@
     {"fdc_id": 2346396, "grams": 28},
     {"fdc_id": 2262074, "grams": 12}
   ],
+  "ingredients": [
+    "Whole grain rolled oats",
+    "Almond butter",
+    "Honey",
+    "Tahini",
+    "Carmine",
+    "Highly refined soybean oil"
+  ],
+  "contains_statement": "Contains: Almond, Sesame",
   "added_sugars_g": 4,
   "container": {
     "category_key": "snacks_chips",
