@@ -5,7 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from cpg_rulecheck.engine.auditor import audit_sku
+from cpg_rulecheck.engine.color_additives import evaluate_color_additive
 from cpg_rulecheck.engine.cosmetics import evaluate_cosmetic_ingredient
+from cpg_rulecheck.engine.prop65 import evaluate_prop65_exposure, lookup_prop65_chemical
 from cpg_rulecheck.engine.fda_rounding import (
     compute_atwater_calories,
     compute_drv_dv_pct,
@@ -143,6 +146,22 @@ def _op_usda_nutrition_panel(inp: dict[str, Any], *, db_path: Path | None = None
     )
 
 
+def _op_prop65_lookup(inp: dict[str, Any], *, db_path: Path | None = None) -> dict[str, Any]:
+    return lookup_prop65_chemical(**inp, db_path=db_path)
+
+
+def _op_prop65_check(inp: dict[str, Any], *, db_path: Path | None = None) -> dict[str, Any]:
+    return evaluate_prop65_exposure(**inp, db_path=db_path)
+
+
+def _op_color_check(inp: dict[str, Any], *, db_path: Path | None = None) -> dict[str, Any]:
+    return evaluate_color_additive(**inp, db_path=db_path)
+
+
+def _op_audit_sku(inp: dict[str, Any], *, db_path: Path | None = None) -> dict[str, Any]:
+    return audit_sku(inp, db_path=db_path)
+
+
 OPERATION_HANDLERS: dict[str, Any] = {
     "round_calories": _op_round_calories,
     "round_fat": _op_round_fat,
@@ -159,6 +178,10 @@ OPERATION_HANDLERS: dict[str, Any] = {
     "nutrient_claim": _op_nutrient_claim,
     "cosmetic_check": _op_cosmetic_check,
     "usda_nutrition_panel": _op_usda_nutrition_panel,
+    "prop65_lookup": _op_prop65_lookup,
+    "prop65_check": _op_prop65_check,
+    "color_check": _op_color_check,
+    "audit_sku": _op_audit_sku,
 }
 
 

@@ -9,6 +9,9 @@ dependencies = [
     "pydantic>=2.7.0",
 ]
 
+[project.scripts]
+cpg-rulecheck = "cpg_rulecheck.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",

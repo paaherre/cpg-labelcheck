@@ -1,0 +1,19 @@
+{
+  "name": "Velvet Eye & Mineral Palette (MoCRA Cosmetic SKU)",
+  "product_type": "cosmetic",
+  "cosmetic_category": "eye_area",
+  "daily_intake_g": 0.05,
+  "ingredients": [
+    {"ingredient": "chloroform", "is_residual_solvent": true},
+    {"ingredient": "mercury", "ppm": 12, "no_safe_substitute": true}
+  ],
+  "color_additives": [
+    {"color_name": "Ultramarines"},
+    {"color_name": "FD&C Yellow No. 6"},
+    {"color_name": "Carmine"}
+  ],
+  "prop65_analytes": [
+    {"chemical": "Lead", "ppm": 4.0},
+    {"chemical": "Titanium dioxide", "product_form": "pressed_powder_cosmetic", "airborne_unbound_respirable": false}
+  ]
+}

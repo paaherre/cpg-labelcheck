@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import sqlite3
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from cpg_rulecheck.engine._snapshot import DEFAULT_SNAPSHOT_PATH, open_readonly
 from cpg_rulecheck.engine.fda_rounding import compute_nutrition_facts, to_decimal
-
-DEFAULT_SNAPSHOT_PATH = Path(__file__).resolve().parents[3] / "data" / "snapshot_preview.sqlite"
 
 # Priority order of USDA nutrient IDs per canonical Nutrition Facts key (per 100 g)
 USDA_NUTRIENT_PRIORITIES: dict[str, tuple[int, ...]] = {
@@ -30,19 +28,9 @@ USDA_NUTRIENT_PRIORITIES: dict[str, tuple[int, ...]] = {
 }
 
 
-def _open_readonly(db_path: Path) -> sqlite3.Connection:
-    if not db_path.exists():
-        raise FileNotFoundError(
-            f"SQLite snapshot not found at {db_path}. Run `python scripts/normalize_preview.py` first."
-        )
-    uri = f"{db_path.resolve().as_uri()}?mode=ro"
-    return sqlite3.connect(uri, uri=True)
-
-
 def get_food_per_100g(fdc_id: int, db_path: Path | None = None) -> dict[str, Any]:
     """Fetch food metadata and canonical per-100g nutrient amounts from the read-only snapshot."""
-    target_db = db_path or DEFAULT_SNAPSHOT_PATH
-    conn = _open_readonly(target_db)
+    conn, target_db = open_readonly(db_path)
     try:
         food_row = conn.execute(
             "SELECT fdc_id, description, food_category FROM usda_foods WHERE fdc_id = ?",

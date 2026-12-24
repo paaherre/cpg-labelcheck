@@ -1,0 +1,28 @@
+{
+  "name": "Rolled Oats & Almond Butter Bar (40 g SKU)",
+  "product_type": "food",
+  "usda_items": [
+    {"fdc_id": 2346396, "grams": 28},
+    {"fdc_id": 2262074, "grams": 12}
+  ],
+  "added_sugars_g": 4,
+  "container": {
+    "category_key": "snacks_chips",
+    "package_total": 40
+  },
+  "claims": [
+    {
+      "claim": "low_sodium",
+      "racc_g_or_ml": 30,
+      "sodium_per_racc_mg": 35
+    }
+  ],
+  "color_additives": [
+    {"color_name": "Carmine"}
+  ],
+  "prop65_analytes": [
+    {"chemical": "Lead", "ppm": 0.02},
+    {"chemical": "Cadmium", "ppm": 0.05},
+    {"chemical": "Acrylamide", "ppm": 0.15}
+  ]
+}
