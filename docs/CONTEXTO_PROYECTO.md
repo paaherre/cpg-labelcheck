@@ -21,20 +21,18 @@
 
 ## 2. Estado Actual (Semana 1 — Validación / "Fake Door" con \$0 en Servidores)
 
-### Lo que YA está hecho y verificado en vivo (`2026-12-21`)
-* Proyecto creado en `C:\reposD\cpg-labelcheck`.
-* [scripts/fetch_raw.py](file:///C:/reposD/cpg-labelcheck/scripts/fetch_raw.py) ejecutado en vivo con éxito:
-  * **eCFR Title 21** (vigente al `2026-12-18`, última enmienda `2026-12-17`): Part 101 (`798.627` bytes XML) y Part 700 (`38.197` bytes XML).
-  * **USDA FoodData Central Foundation Foods JSON** (`2026-10-29`, `696.866` bytes ZIP).
-  * Manifest generado con hashes SHA-256 en `data/raw/manifest.json`.
-* [scripts/normalize_preview.py](file:///C:/reposD/cpg-labelcheck/scripts/normalize_preview.py) ejecutado:
-  * Snapshot inicial `data/snapshot_preview.sqlite` construido con **62 secciones CFR** (50 Part 101 + 12 Part 700), **424 alimentos USDA** y **22.138 filas de nutrientes** (valores por 100 g en `foodNutrients`).
-* [bench/cases.jsonl](file:///C:/reposD/cpg-labelcheck/bench/cases.jsonl): ampliado a **50 casos reales** (`16` §101.9, `13` §101.12, `11` Part 700, `10` paneles USDA reales).
-* `src/cpg_rulecheck/engine/`: motor determinístico mínimo (0% LLMs) pasando **50/50 (100%)** en `0.14–0.164 ms/caso`.
-* [bench/run_benchmark.py](file:///C:/reposD/cpg-labelcheck/bench/run_benchmark.py) y [bench/report.md](file:///C:/reposD/cpg-labelcheck/bench/report.md): evaluado en vivo contra 3 LLMs web (`Gemini Web Neon` 98.0%, `Copilot Web Auto` 92.0%, `ChatGPT Web auto` 84.0% / 30.0% en paneles USDA).
-* [tests/](file:///C:/reposD/cpg-labelcheck/tests/): `pytest -v` pasando (**54 passed**).
-* Git inicializado en `main` con licencia MIT, remoto público en `https://github.com/paaherre/cpg-labelcheck`, CI verde en GitHub Actions, landing rebrandeada a **CPG-RuleCheck** + `/llms.txt` en `https://cpg-labelcheck.paaherre.workers.dev/` con captura de leads Formspree (`xbgyzvje`) **verificada con envío real**, y documento ejecutivo [docs/CPG-RuleCheck_Informe_Proyecto.pdf](file:///C:/reposD/cpg-labelcheck/docs/CPG-RuleCheck_Informe_Proyecto.pdf).
-* **Foso de Datos por Descarga Manual Asistida (WAF/Manual Catalogs):** `oehha.ca.gov` (California Prop 65) devolvió bloqueo anti-bot Incapsula en HTTP crudo; no automatizamos evasión WAF. Lo convertimos en ventaja competitiva: el fundador descarga manualmente (cuando se actualizan o de forma periódica) datasets oficiales detrás de WAF o sin API limpia — **OEHHA Prop 65 CSV**, **EU CosIng Annexes**, **21 CFR Part 73 Color Additives** y **FDA Import Refusals (OASIS)** — y los ingiere con `sha256` + `manifest.json` hacia snapshots SQLite Blue-Green de solo lectura. (Además, `21 CFR §101.36` suplementos ya está descargado en el XML crudo de Part 101 listo para Fase 2).
+### Lo que YA está hecho y verificado en vivo (`2026-12-24`, commit `353e623`)
+* Proyecto en `C:\reposD\cpg-labelcheck` (`CPG-RuleCheck`, MIT, GitHub Actions CI verde).
+* [scripts/fetch_raw.py](file:///C:/reposD/cpg-labelcheck/scripts/fetch_raw.py) y [scripts/normalize_preview.py](file:///C:/reposD/cpg-labelcheck/scripts/normalize_preview.py) ejecutados en vivo sobre fuentes SHA-256 verificadas (`manifest_sha256: bb523d7284521f7f...`):
+  * **eCFR Title 21** (vigente al `2026-12-22`): **`280` secciones** en `cfr_sections` (`50` Part 101, `12` Part 700, `129` Part 73, `89` Part 74) + **`218` colorantes** estructurados en `color_additives`.
+  * **California OEHHA Prop 65 (descarga manual asistida en Chrome):** `p65chemicalslist.csv` + `Proposition_65_NSRLs_MADLs_nolinks.xlsx` ingeridos con **`1.015` filas químicas** (`25` deslistados) y **`356` umbrales Safe Harbor** (`NSRL`/`MADL`).
+  * **USDA FoodData Central Foundation Foods** (`2026-10-29`): **`424` alimentos** y **`22.138` filas de nutrientes** en `data/snapshot_preview.sqlite` (*read-only*).
+* `src/cpg_rulecheck/`: **7 módulos determinísticos (`0%` LLMs)** + CLI unificada (`cli.py` + `auditor.py`):
+  * `fda_rounding.py` (`21 CFR §101.9`), `racc.py` (`§101.12`), `supplements.py` (`§101.36`), `allergens.py` (Big 9 FALCPA / FASTER Act + Guía FDA 5.ª Ed. Ene 2025), `cosmetics.py` (`Part 700`), `color_additives.py` (`Parts 73 & 74`), `prop65.py` (CA OEHHA `NSRL/MADL` + injunctions 2025), y `usda.py`.
+* [bench/cases.jsonl](file:///C:/reposD/cpg-labelcheck/bench/cases.jsonl): **50 casos** pasando **`50/50 (100%)`** en **`0,141 ms/caso`**, evaluado vs 3 LLMs web (`Gemini Web Neon` 98%, `Copilot Web Auto` 92%, `ChatGPT Web auto` 84% / 30% USDA).
+* [tests/](file:///C:/reposD/cpg-labelcheck/tests/): `pytest -v` pasando (**66 passed** con fixtures herméticos + validación sobre snapshot vivo) y ejemplos reales en `examples/`.
+* Landing + `/llms.txt` en `https://cpg-labelcheck.paaherre.workers.dev/` (`HTTP 200`, formulario Formspree `xbgyzvje` verificado) y Video Loom de **78s** (`https://www.loom.com/share/fff2ff1f98014d54b3c4678b6839898a`).
+* **Foso por Descarga Manual Asistida:** CA Prop 65 ya está **Live** en SQLite y motor. Quedan para próximas capas manuales/WAF **EU CosIng Annexes** y **FDA Import Refusals (OASIS)**.
 
 ---
 
@@ -42,7 +40,7 @@
 
 1. **Semana 1 (Cierre — \$0 en servidores):**
    * Envío de prueba en Formspree (`https://cpg-labelcheck.paaherre.workers.dev/`) **validado con éxito** y video walkthrough de **78s publicado en Loom** (`https://www.loom.com/share/fff2ff1f98014d54b3c4678b6839898a`).
-   * **Kill Switch Día 7:** enviar **25 mensajes outbound personalizados** con el Loom y [docs/OUTBOUND_25_LEADS.md](file:///C:/reposD/cpg-labelcheck/docs/OUTBOUND_25_LEADS.md) (playbook en [docs/MARKETING_Y_OUTREACH.md](file:///C:/reposD/cpg-labelcheck/docs/MARKETING_Y_OUTREACH.md)) para validar señales reales (`>=3` respuestas interesadas o `>=1` intención de pre-orden) antes de construir backend en producción o crear checkout Polar.sh.
+   * **Kill Switch Día 7 (Post-Fiestas — 4–5 de enero):** Batch 1 (`7` mails) enviado el `23/12` (incl. OOO vacaciones `#11` y `#15` corregido a `hello@qualityfoodconsultancy.com`); dejar programados los **9 borradores listos** en Gmail + contactos **`#13` y `#17–#25`** (GitHub/MCP) para salir el **4–5 de enero** y validar señales reales (`>=3` respuestas interesadas o `>=1` intención de pre-orden) antes de construir backend en producción (`FastAPI` + `FastMCP /mcp` + `Polar.sh`).
 2. **Semanas 2–3 (Solo tras validar Semana 1):**
    * `src/engine/`, `src/api/` (FastAPI + Polar License Key), `src/mcp_server/` (FastMCP `/mcp` con `stateless_http=True` + *Loop Circuit Breaker*), `tests/regression/` (200+ tests) y **Kill Switch Día 21**.
 3. **Ritmo Semanal Agendado en Google Calendar (~13 hs/sem):**
